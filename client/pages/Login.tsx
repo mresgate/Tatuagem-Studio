@@ -6,6 +6,13 @@ import { useState } from "react";
 
 export default function Login() {
   const [rememberMe, setRememberMe] = useState(false);
+  const navigate = useNavigate();
+
+  const handleLogin = () => {
+    // Aqui você pode adicionar validação do formulário se necessário
+    // Por enquanto, vamos redirecionar diretamente
+    navigate("/tattooers-panel");
+  };
 
   return (
     <div className="min-h-screen bg-background flex">
