@@ -122,7 +122,7 @@ const clientAnalysis = {
 };
 
 const monthlyGoals = [
-  { metric: "Receita", target: 18000, current: 15420, unit: "R$" },
+  { metric: "Receita", target: 18000, current: 15420, unit: "€" },
   { metric: "Sessões", target: 80, current: 67, unit: "" },
   { metric: "Novos Clientes", target: 30, current: 23, unit: "" },
   { metric: "Satisfação", target: 4.9, current: 4.8, unit: "★" },
@@ -192,7 +192,7 @@ export default function Statistics() {
                   Receita Mensal
                 </p>
                 <p className="text-2xl font-bold text-foreground">
-                  R$ {monthlyStats.totalRevenue.toLocaleString()}
+                  € {monthlyStats.totalRevenue.toLocaleString()}
                 </p>
                 <p
                   className={`text-xs flex items-center ${
@@ -311,7 +311,7 @@ export default function Statistics() {
                       </span>
                       <div className="flex items-center space-x-4">
                         <span className="text-sm font-medium text-foreground">
-                          R$ {data.revenue.toLocaleString()}
+                          € {data.revenue.toLocaleString()}
                         </span>
                         <div className="w-24 bg-muted rounded-full h-2">
                           <div
@@ -350,7 +350,7 @@ export default function Statistics() {
                       <Progress value={slot.popularity} className="h-2" />
                       <div className="flex items-center justify-between text-xs text-muted-foreground">
                         <span>{slot.popularity}% de ocupação</span>
-                        <span>R$ {slot.revenue.toFixed(2)}</span>
+                        <span>€ {slot.revenue.toFixed(2)}</span>
                       </div>
                     </div>
                   ))}
@@ -377,7 +377,7 @@ export default function Statistics() {
               <CardContent className="p-6 text-center">
                 <Target className="h-8 w-8 text-primary mx-auto mb-2" />
                 <div className="text-2xl font-bold text-foreground">
-                  R$ {monthlyStats.avgTicket.toFixed(2)}
+                  € {monthlyStats.avgTicket.toFixed(2)}
                 </div>
                 <p className="text-sm text-muted-foreground">Ticket Médio</p>
               </CardContent>
@@ -418,7 +418,7 @@ export default function Statistics() {
                     <div>
                       <p className="text-sm text-muted-foreground">Receita</p>
                       <p className="text-xl font-bold text-primary">
-                        R$ {artist.revenue.toFixed(2)}
+                        € {artist.revenue.toFixed(2)}
                       </p>
                     </div>
                   </div>
@@ -482,7 +482,7 @@ export default function Statistics() {
                         {service.count} sessões
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        R$ {service.revenue.toFixed(2)}
+                        € {service.revenue.toFixed(2)}
                       </p>
                     </div>
                   </div>
@@ -490,7 +490,7 @@ export default function Statistics() {
                   <div className="flex items-center justify-between text-xs text-muted-foreground">
                     <span>{service.percentage}% do total</span>
                     <span>
-                      R$ {(service.revenue / service.count).toFixed(2)} média
+                      € {(service.revenue / service.count).toFixed(2)} média
                     </span>
                   </div>
                 </div>
@@ -591,7 +591,7 @@ export default function Statistics() {
                       Lifetime Value
                     </span>
                     <span className="text-sm font-medium text-primary">
-                      R$ {clientAnalysis.retention.lifetimeValue.toFixed(2)}
+                      € {clientAnalysis.retention.lifetimeValue.toFixed(2)}
                     </span>
                   </div>
                 </div>

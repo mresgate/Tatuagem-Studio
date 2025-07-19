@@ -33,7 +33,7 @@ const tattooers = [
     name: "Carlos Silva",
     specialty: "Realismo",
     rating: 4.9,
-    price: "R$ 150/h",
+    price: "€ 150/h",
     avatar: "/placeholder.svg",
     available: true,
   },
@@ -42,7 +42,7 @@ const tattooers = [
     name: "Ana Paula",
     specialty: "Minimalista",
     rating: 4.8,
-    price: "R$ 120/h",
+    price: "€ 120/h",
     avatar: "/placeholder.svg",
     available: true,
   },
@@ -51,7 +51,7 @@ const tattooers = [
     name: "Rafael Costa",
     specialty: "Oriental",
     rating: 4.7,
-    price: "R$ 140/h",
+    price: "€ 140/h",
     avatar: "/placeholder.svg",
     available: false,
   },
@@ -60,7 +60,7 @@ const tattooers = [
     name: "Marina Santos",
     specialty: "Old School",
     rating: 4.8,
-    price: "R$ 130/h",
+    price: "€ 130/h",
     avatar: "/placeholder.svg",
     available: true,
   },
@@ -475,7 +475,7 @@ export default function AppointmentForm() {
                       <hr className="border-border" />
                       <div className="flex justify-between font-semibold">
                         <span className="text-foreground">Total:</span>
-                        <span className="text-primary">R$ 450,00</span>
+                        <span className="text-primary">€ 450,00</span>
                       </div>
                     </div>
                   </div>

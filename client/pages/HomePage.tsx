@@ -21,7 +21,7 @@ const featuredWorks = [
     image: "/placeholder.svg",
     style: "Realismo",
     duration: "6h",
-    price: "R$ 1.200",
+    price: "€ 1.200",
   },
   {
     id: 2,
@@ -30,7 +30,7 @@ const featuredWorks = [
     image: "/placeholder.svg",
     style: "Minimalista",
     duration: "4h",
-    price: "R$ 800",
+    price: "€ 800",
   },
   {
     id: 3,
@@ -39,7 +39,7 @@ const featuredWorks = [
     image: "/placeholder.svg",
     style: "Oriental",
     duration: "8h",
-    price: "R$ 1.500",
+    price: "€ 1.500",
   },
 ];
 
@@ -141,7 +141,7 @@ export default function HomePage() {
                   Faturamento Hoje
                 </p>
                 <p className="text-3xl font-bold text-foreground">
-                  R$ {todayStats.revenue.toLocaleString()}
+                  € {todayStats.revenue.toLocaleString()}
                 </p>
               </div>
               <TrendingUp className="h-8 w-8 text-primary" />

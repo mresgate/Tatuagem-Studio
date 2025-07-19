@@ -196,7 +196,7 @@ export default function Dashboard() {
                       }
                       className="bg-primary text-primary-foreground"
                     >
-                      R$ 250
+                      € 250
                     </Badge>
                     <Button size="sm" variant="ghost">
                       •••
@@ -322,30 +322,30 @@ export default function Dashboard() {
             <CardContent className="space-y-4">
               <div className="grid grid-cols-3 gap-4 text-center">
                 <div>
-                  <p className="text-2xl font-bold text-primary">R$ 4.850</p>
+                  <p className="text-2xl font-bold text-primary">€ 4.850</p>
                   <p className="text-xs text-muted-foreground">Recebido</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-bold text-foreground">R$ 1.200</p>
+                  <p className="text-2xl font-bold text-foreground">€ 1.200</p>
                   <p className="text-xs text-muted-foreground">Pendente</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-bold text-foreground">R$ 6.050</p>
+                  <p className="text-2xl font-bold text-foreground">€ 6.050</p>
                   <p className="text-xs text-muted-foreground">Total</p>
                 </div>
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span className="text-foreground">Ana Silva</span>
-                  <span className="text-primary">R$ 250</span>
+                  <span className="text-primary">€ 250</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-foreground">Pedro Costa</span>
-                  <span className="text-primary">R$ 180</span>
+                  <span className="text-primary">€ 180</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-foreground">Mariana Lopez</span>
-                  <span className="text-primary">R$ 375</span>
+                  <span className="text-primary">€ 375</span>
                 </div>
               </div>
               <Button className="w-full">Ver Todos</Button>

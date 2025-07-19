@@ -502,7 +502,7 @@ export default function ArtistProfile() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Receita</span>
-                  <span className="font-semibold text-primary">R$ 15.420</span>
+                  <span className="font-semibold text-primary">€ 15.420</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Avaliação Média</span>

@@ -412,7 +412,7 @@ export default function Stock() {
           <CardContent className="p-6 text-center">
             <TrendingUp className="h-8 w-8 text-primary mx-auto mb-2" />
             <div className="text-2xl font-bold text-foreground">
-              R$ {totalValue.toFixed(2)}
+              € {totalValue.toFixed(2)}
             </div>
             <p className="text-sm text-muted-foreground">Valor Total</p>
           </CardContent>
@@ -561,7 +561,7 @@ export default function Stock() {
                           {item.supplier}
                         </TableCell>
                         <TableCell className="text-foreground">
-                          R$ {item.priceUnit.toFixed(2)}
+                          € {item.priceUnit.toFixed(2)}
                         </TableCell>
                         <TableCell>
                           <div className="flex items-center space-x-2">

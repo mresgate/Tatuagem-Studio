@@ -377,7 +377,7 @@ export default function Payments() {
           <CardContent className="p-6 text-center">
             <TrendingUp className="h-8 w-8 text-green-500 mx-auto mb-2" />
             <div className="text-2xl font-bold text-foreground">
-              R$ {monthlyData.revenue.toLocaleString()}
+              € {monthlyData.revenue.toLocaleString()}
             </div>
             <p className="text-sm text-muted-foreground">Receita Mensal</p>
           </CardContent>
@@ -386,7 +386,7 @@ export default function Payments() {
           <CardContent className="p-6 text-center">
             <TrendingDown className="h-8 w-8 text-red-500 mx-auto mb-2" />
             <div className="text-2xl font-bold text-foreground">
-              R$ {monthlyData.expenses.toLocaleString()}
+              € {monthlyData.expenses.toLocaleString()}
             </div>
             <p className="text-sm text-muted-foreground">Despesas</p>
           </CardContent>
@@ -395,7 +395,7 @@ export default function Payments() {
           <CardContent className="p-6 text-center">
             <PiggyBank className="h-8 w-8 text-primary mx-auto mb-2" />
             <div className="text-2xl font-bold text-foreground">
-              R$ {monthlyData.profit.toLocaleString()}
+              € {monthlyData.profit.toLocaleString()}
             </div>
             <p className="text-sm text-muted-foreground">Lucro Líquido</p>
           </CardContent>
@@ -404,7 +404,7 @@ export default function Payments() {
           <CardContent className="p-6 text-center">
             <Clock className="h-8 w-8 text-yellow-500 mx-auto mb-2" />
             <div className="text-2xl font-bold text-foreground">
-              R$ {monthlyData.pendingRevenue.toLocaleString()}
+              € {monthlyData.pendingRevenue.toLocaleString()}
             </div>
             <p className="text-sm text-muted-foreground">A Receber</p>
           </CardContent>
@@ -422,7 +422,7 @@ export default function Payments() {
           <CardContent className="p-6 text-center">
             <DollarSign className="h-8 w-8 text-primary mx-auto mb-2" />
             <div className="text-2xl font-bold text-foreground">
-              R$ {monthlyData.avgTicket.toFixed(2)}
+              € {monthlyData.avgTicket.toFixed(2)}
             </div>
             <p className="text-sm text-muted-foreground">Ticket Médio</p>
           </CardContent>
@@ -545,7 +545,7 @@ export default function Payments() {
                                 : "text-red-500"
                             }`}
                           >
-                            {transaction.type === "receita" ? "+" : "-"}R${" "}
+                            {transaction.type === "receita" ? "+" : "-"}€{" "}
                             {transaction.amount.toFixed(2)}
                           </span>
                         </TableCell>
@@ -629,7 +629,7 @@ export default function Payments() {
                         {payment.service}
                       </TableCell>
                       <TableCell className="text-foreground font-semibold">
-                        R$ {payment.amount.toFixed(2)}
+                        € {payment.amount.toFixed(2)}
                       </TableCell>
                       <TableCell className="text-muted-foreground">
                         {new Date(payment.dueDate).toLocaleDateString("pt-BR")}
@@ -697,13 +697,13 @@ export default function Payments() {
                         Receita Total
                       </p>
                       <p className="text-lg font-semibold text-foreground">
-                        R$ {artist.totalEarnings.toFixed(2)}
+                        € {artist.totalEarnings.toFixed(2)}
                       </p>
                     </div>
                     <div>
                       <p className="text-sm text-muted-foreground">Comissão</p>
                       <p className="text-lg font-semibold text-primary">
-                        R$ {artist.commission.toFixed(2)}
+                        € {artist.commission.toFixed(2)}
                       </p>
                     </div>
                   </div>
@@ -712,7 +712,7 @@ export default function Payments() {
                       Ticket Médio
                     </p>
                     <p className="text-lg font-semibold text-foreground">
-                      R$ {artist.avgTicket.toFixed(2)}
+                      € {artist.avgTicket.toFixed(2)}
                     </p>
                   </div>
                   <Button className="w-full" variant="outline">

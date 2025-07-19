@@ -12,7 +12,7 @@ const tattooers = [
     specialty: "Realismo",
     rating: 4.9,
     sessions: 156,
-    revenue: "R$ 23.450",
+    revenue: "€ 23.450",
     status: "Online",
     avatar: "/placeholder.svg",
     nextSession: "Hoje, 14:00",
@@ -24,7 +24,7 @@ const tattooers = [
     specialty: "Old School",
     rating: 4.8,
     sessions: 134,
-    revenue: "R$ 19.230",
+    revenue: "€ 19.230",
     status: "Ocupado",
     avatar: "/placeholder.svg",
     nextSession: "Hoje, 15:30",
@@ -36,7 +36,7 @@ const tattooers = [
     specialty: "Tribal",
     rating: 4.7,
     sessions: 89,
-    revenue: "R$ 15.680",
+    revenue: "€ 15.680",
     status: "Offline",
     avatar: "/placeholder.svg",
     nextSession: "Amanhã, 09:00",
@@ -48,7 +48,7 @@ const tattooers = [
     specialty: "Minimalista",
     rating: 4.9,
     sessions: 201,
-    revenue: "R$ 28.900",
+    revenue: "€ 28.900",
     status: "Online",
     avatar: "/placeholder.svg",
     nextSession: "Hoje, 16:00",
@@ -62,7 +62,7 @@ const recentSessions = [
     client: "João Mendez",
     type: "Realismo - Braço",
     duration: "3h 30min",
-    value: "R$ 850",
+    value: "€ 850",
     status: "Concluído",
     time: "13:30",
   },
@@ -71,7 +71,7 @@ const recentSessions = [
     client: "Maria Oliveira",
     type: "Old School - Perna",
     duration: "2h 15min",
-    value: "R$ 650",
+    value: "€ 650",
     status: "Concluído",
     time: "11:00",
   },
@@ -80,7 +80,7 @@ const recentSessions = [
     client: "Pedro Silva",
     type: "Minimalista - Pulso",
     duration: "1h 45min",
-    value: "R$ 450",
+    value: "€ 450",
     status: "Em andamento",
     time: "14:00",
   },
@@ -136,7 +136,7 @@ export default function TattooersPanel() {
         </Card>
         <Card className="bg-card border-border">
           <CardContent className="p-4">
-            <div className="text-2xl font-bold text-primary">R$ 5.420</div>
+            <div className="text-2xl font-bold text-primary">€ 5.420</div>
             <p className="text-sm text-muted-foreground">Faturamento Hoje</p>
           </CardContent>
         </Card>

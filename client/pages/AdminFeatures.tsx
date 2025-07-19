@@ -27,7 +27,7 @@ import {
 const systemStats = {
   totalUsers: 1247,
   activeArtists: 12,
-  monthlyRevenue: "R$ 89.450",
+  monthlyRevenue: "€ 89.450",
   systemUptime: "99.9%",
   totalSessions: 3421,
   pendingApprovals: 8,

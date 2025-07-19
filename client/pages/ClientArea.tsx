@@ -24,7 +24,7 @@ const clientData = {
   phone: "(11) 99999-9999",
   member_since: "Janeiro 2023",
   total_sessions: 8,
-  total_spent: "R$ 3.450",
+  total_spent: "€ 3.450",
   avatar: "/placeholder.svg",
 };
 
@@ -36,7 +36,7 @@ const appointments = [
     artist: "Carlos Silva",
     service: "Retoque - Tatuagem do Braço",
     status: "Agendado",
-    price: "R$ 200",
+    price: "€ 200",
   },
   {
     id: 2,
@@ -45,7 +45,7 @@ const appointments = [
     artist: "Ana Paula",
     service: "Nova Tatuagem - Minimalista",
     status: "Concluído",
-    price: "R$ 450",
+    price: "€ 450",
   },
   {
     id: 3,
@@ -54,7 +54,7 @@ const appointments = [
     artist: "Carlos Silva",
     service: "Tatuagem Realista - Braço",
     status: "Concluído",
-    price: "R$ 850",
+    price: "€ 850",
   },
 ];
 
