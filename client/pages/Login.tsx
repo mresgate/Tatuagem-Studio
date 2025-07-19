@@ -11,7 +11,7 @@ export default function Login() {
   const handleLogin = () => {
     // Aqui você pode adicionar validação do formulário se necessário
     // Por enquanto, vamos redirecionar diretamente
-    navigate("/tattooers-panel");
+    navigate("/");
   };
 
   return (
