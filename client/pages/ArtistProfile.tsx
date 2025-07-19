@@ -71,7 +71,7 @@ const portfolio = [
     title: "Retrato Masculino",
     style: "Realismo",
     duration: "6h",
-    price: "R$ 900",
+    price: "€ 900",
     likes: 127,
     image: "/placeholder.svg",
   },
