@@ -27,7 +27,7 @@ const artistData = {
   rating: 4.9,
   totalReviews: 247,
   sessionsCompleted: 1205,
-  monthlyRevenue: "R$ 15.420",
+  monthlyRevenue: "€ 15.420",
   avatar: "/placeholder.svg",
   bio: "Especialista em tatuagens realistas com foco em retratos e natureza. Formado em Artes Visuais, trabalho há 8 anos criando peças únicas que contam histórias.",
   location: "São Paulo, SP",
@@ -259,7 +259,7 @@ export default function ArtistProfile() {
           <TabsTrigger value="about">Sobre</TabsTrigger>
           <TabsTrigger value="reviews">Avaliações</TabsTrigger>
           <TabsTrigger value="schedule">Agenda</TabsTrigger>
-          <TabsTrigger value="stats">Estatísticas</TabsTrigger>
+          <TabsTrigger value="stats">Estat��sticas</TabsTrigger>
         </TabsList>
 
         {/* Portfolio Tab */}
