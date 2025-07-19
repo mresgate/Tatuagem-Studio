@@ -62,7 +62,7 @@ const portfolio = [
     title: "Paisagem Montanhosa",
     style: "Realismo",
     duration: "12h",
-    price: "R$ 1.800",
+    price: "€ 1.800",
     likes: 156,
     image: "/placeholder.svg",
   },
