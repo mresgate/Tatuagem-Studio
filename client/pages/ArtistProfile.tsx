@@ -44,7 +44,7 @@ const portfolio = [
     title: "Retrato Feminino",
     style: "Realismo",
     duration: "8h",
-    price: "R$ 1.200",
+    price: "€ 1.200",
     likes: 189,
     image: "/placeholder.svg",
   },
@@ -216,7 +216,7 @@ export default function ArtistProfile() {
             <div className="text-2xl font-bold text-foreground">
               {artistData.sessionsCompleted}
             </div>
-            <p className="text-sm text-muted-foreground">Sessões Concluídas</p>
+            <p className="text-sm text-muted-foreground">Sess��es Concluídas</p>
           </CardContent>
         </Card>
         <Card className="bg-card border-border">
