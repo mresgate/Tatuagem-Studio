@@ -16,7 +16,11 @@ import AppointmentForm from "@/pages/AppointmentForm";
 import ClientArea from "@/pages/ClientArea";
 import ArtistProfile from "@/pages/ArtistProfile";
 import AdminFeatures from "@/pages/AdminFeatures";
-import PlaceholderPage from "@/pages/PlaceholderPage";
+import Portfolio from "@/pages/Portfolio";
+import Notes from "@/pages/Notes";
+import Stock from "@/pages/Stock";
+import Payments from "@/pages/Payments";
+import Statistics from "@/pages/Statistics";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -51,51 +55,11 @@ const AppContent = () => {
           <Route path="/agendamentos" element={<AppointmentForm />} />
           <Route path="/clientes" element={<ClientArea />} />
           <Route path="/galeria" element={<TattooGallery />} />
-          <Route
-            path="/portfolio"
-            element={
-              <PlaceholderPage
-                title="Portfólio"
-                description="Mostre seus melhores trabalhos."
-              />
-            }
-          />
-          <Route
-            path="/notas"
-            element={
-              <PlaceholderPage
-                title="Notas"
-                description="Suas anotações e lembretes importantes."
-              />
-            }
-          />
-          <Route
-            path="/estoque"
-            element={
-              <PlaceholderPage
-                title="Estoque"
-                description="Controle seu inventário de materiais."
-              />
-            }
-          />
-          <Route
-            path="/pagamentos"
-            element={
-              <PlaceholderPage
-                title="Pagamentos"
-                description="Gerencie recebimentos e finanças."
-              />
-            }
-          />
-          <Route
-            path="/estatisticas"
-            element={
-              <PlaceholderPage
-                title="Estatísticas"
-                description="Visualize métricas e análises do seu negócio."
-              />
-            }
-          />
+          <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/notas" element={<Notes />} />
+          <Route path="/estoque" element={<Stock />} />
+          <Route path="/pagamentos" element={<Payments />} />
+          <Route path="/estatisticas" element={<Statistics />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
