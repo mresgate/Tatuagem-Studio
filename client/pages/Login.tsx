@@ -19,7 +19,7 @@ export default function Login() {
       {/* Left side - Image */}
       <div className="hidden lg:flex lg:w-1/2 relative">
         <img
-          src="https://cdn.builder.io/api/v1/image/assets%2F9b4a942215ec4d4c922a76d629aeadf5%2F2b4d57fc4b5e44a791dab74dfe020ee7?format=webp&width=800"
+          src="https://cdn.builder.io/api/v1/image/assets%2F9b4a942215ec4d4c922a76d629aeadf5%2F055671f6b59f4624803d3fa605cb8b7f?format=webp&width=800"
           alt="Tatuador trabalhando"
           className="w-full h-full object-cover"
         />
