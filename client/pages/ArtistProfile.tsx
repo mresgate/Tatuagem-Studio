@@ -53,7 +53,7 @@ const portfolio = [
     title: "Leão Majestoso",
     style: "Realismo",
     duration: "10h",
-    price: "R$ 1.500",
+    price: "€ 1.500",
     likes: 234,
     image: "/placeholder.svg",
   },
@@ -216,7 +216,7 @@ export default function ArtistProfile() {
             <div className="text-2xl font-bold text-foreground">
               {artistData.sessionsCompleted}
             </div>
-            <p className="text-sm text-muted-foreground">Sess��es Concluídas</p>
+            <p className="text-sm text-muted-foreground">Sessões Concluídas</p>
           </CardContent>
         </Card>
         <Card className="bg-card border-border">
