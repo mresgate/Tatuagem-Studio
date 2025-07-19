@@ -74,7 +74,10 @@ export function Sidebar() {
 
       {/* Logout */}
       <div className="border-t border-sidebar-border p-3">
-        <button className="group flex w-full items-center rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground">
+        <button
+          onClick={handleLogout}
+          className="group flex w-full items-center rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+        >
           <LogOut className="mr-3 h-5 w-5 flex-shrink-0" />
           Sair
         </button>
