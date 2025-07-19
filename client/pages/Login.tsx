@@ -88,7 +88,10 @@ export default function Login() {
               </Button>
             </div>
 
-            <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
+            <Button
+              onClick={handleLogin}
+              className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
+            >
               Entrar
             </Button>
           </div>
