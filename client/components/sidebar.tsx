@@ -27,6 +27,12 @@ const navigation = [
 
 export function Sidebar() {
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    // Aqui você pode adicionar lógica de logout (limpar tokens, etc.)
+    navigate("/login");
+  };
 
   return (
     <div className="flex h-screen w-64 flex-col bg-sidebar border-r border-sidebar-border">
