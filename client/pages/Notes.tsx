@@ -176,7 +176,7 @@ export default function Notes() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">
+          <h1 className="text-2xl font-bold text-foreground" style={{ fontFamily: 'Lobster, cursive' }}>
             Notas e Lembretes
           </h1>
           <p className="text-muted-foreground">

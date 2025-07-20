@@ -35,45 +35,47 @@ export function Sidebar() {
   };
 
   return (
-    <div className="flex h-screen w-64 flex-col bg-sidebar border-r border-sidebar-border">
+    <div className="flex h-screen w-64 flex-col bg-sidebar">
       {/* Logo */}
-      <div className="flex h-16 items-center justify-start px-6 border-b border-sidebar-border">
-        <h1 className="text-xl font-bold text-sidebar-foreground">
-          Tatuagem
-          <br />
-          <span className="text-sm font-normal">Studio</span>
+      <div className="flex min-h-36 items-center justify-center px-0 py-6">
+        <h1 className="text-4xl font-bold titulo-gradient text-center" style={{ fontFamily: 'Lobster, cursive', letterSpacing: '-0.5px' }}>
+          Lisbon Tattoo Artist
         </h1>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 space-y-1 px-3 py-4">
-        {navigation.map((item) => {
-          const isActive = location.pathname === item.href;
-          return (
-            <Link
-              key={item.name}
-              to={item.href}
-              className={cn(
-                "group flex items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                isActive
-                  ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                  : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-              )}
-            >
-              <item.icon
-                className={cn(
-                  "mr-3 h-5 w-5 flex-shrink-0",
-                  isActive ? "text-primary" : "text-sidebar-foreground",
-                )}
-              />
-              {item.name}
-            </Link>
-          );
-        })}
+      <nav className="flex-1 flex flex-col px-3 py-8">
+        <div className="flex flex-col flex-1 justify-between h-full">
+          <div className="flex flex-col flex-1 justify-between gap-10 mt-12 mb-8">
+            {navigation.map((item) => {
+              const isActive = location.pathname === item.href;
+              return (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className={cn(
+                    "group flex items-center rounded-lg px-3 py-2 text-base font-medium transition-colors",
+                    isActive
+                      ? "bg-primary text-primary-foreground shadow-lg"
+                      : "text-sidebar-foreground hover:bg-primary hover:text-primary-foreground hover:shadow-lg",
+                  )}
+                >
+                  <item.icon
+                    className={cn(
+                      "mr-3 h-6 w-6 flex-shrink-0",
+                      isActive ? "text-primary-foreground" : "text-sidebar-foreground",
+                    )}
+                  />
+                  {item.name}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
       </nav>
 
       {/* Logout */}
-      <div className="border-t border-sidebar-border p-3">
+      <div className="p-3">
         <button
           onClick={handleLogout}
           className="group flex w-full items-center rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"

@@ -1,6 +1,6 @@
 # 🖤 Tatuagem Studio Lisbon – Plataforma Completa para Estúdios de Tatuagem Modernos
 
-**InkSisters** é um sistema completo e inovador criado para revolucionar a rotina de estúdios de tatuagem. Combinando um **painel de gestão interna poderoso** para tatuadoras e uma **interface impressionante para os clientes**, a plataforma une arte, tecnologia e praticidade.
+**Tatuagem Studio Lisbon** é um sistema completo e inovador criado para revolucionar a rotina de estúdios de tatuagem. Combinando um **painel de gestão interna poderoso** para tatuadoras e uma **interface impressionante para os clientes**, a plataforma une arte, tecnologia e praticidade.
 
 ---
 

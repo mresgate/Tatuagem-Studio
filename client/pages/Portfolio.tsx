@@ -24,7 +24,8 @@ import {
   Edit,
   Trash,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { getTattooArtists, TattooArtist } from "../lib/tattooArtists";
 
 const portfolioWorks = [
   {
@@ -137,15 +138,6 @@ const portfolioWorks = [
   },
 ];
 
-const artists = [
-  { name: "Carlos Silva", specialty: "Realismo", works: 23 },
-  { name: "Ana Paula", specialty: "Minimalista", works: 18 },
-  { name: "Rafael Costa", specialty: "Oriental", works: 15 },
-  { name: "Marina Santos", specialty: "Old School", works: 21 },
-  { name: "Julia Fernandez", specialty: "Aquarela", works: 12 },
-  { name: "Pedro Lima", specialty: "Tribal", works: 16 },
-];
-
 const categories = [
   "Todos",
   "Retrato",
@@ -170,6 +162,11 @@ export default function Portfolio() {
   const [selectedStyle, setSelectedStyle] = useState("Todos");
   const [selectedArtist, setSelectedArtist] = useState("Todos");
   const [showFeaturedOnly, setShowFeaturedOnly] = useState(false);
+  const [artists, setArtists] = useState<TattooArtist[]>([]);
+
+  useEffect(() => {
+    setArtists(getTattooArtists());
+  }, []);
 
   const filteredWorks = portfolioWorks.filter((work) => {
     if (selectedCategory !== "Todos" && work.category !== selectedCategory)
@@ -186,7 +183,7 @@ export default function Portfolio() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">
+          <h1 className="text-2xl font-bold text-foreground" style={{ fontFamily: 'Lobster, cursive' }}>
             Portfólio do Estúdio
           </h1>
           <p className="text-muted-foreground">
@@ -295,7 +292,7 @@ export default function Portfolio() {
                 <SelectContent>
                   <SelectItem value="Todos">Todos</SelectItem>
                   {artists.map((artist) => (
-                    <SelectItem key={artist.name} value={artist.name}>
+                    <SelectItem key={artist.id} value={artist.name}>
                       {artist.name}
                     </SelectItem>
                   ))}
@@ -408,7 +405,7 @@ export default function Portfolio() {
         <TabsContent value="artists" className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {artists.map((artist) => (
-              <Card key={artist.name} className="bg-card border-border">
+              <Card key={artist.id} className="bg-card border-border">
                 <CardContent className="p-6">
                   <div className="flex items-center space-x-4 mb-4">
                     <Avatar className="h-16 w-16">
@@ -426,31 +423,8 @@ export default function Portfolio() {
                       <p className="text-sm text-muted-foreground">
                         {artist.specialty}
                       </p>
-                      <p className="text-xs text-muted-foreground">
-                        {artist.works} trabalhos
-                      </p>
                     </div>
                   </div>
-                  <div className="grid grid-cols-3 gap-2">
-                    {portfolioWorks
-                      .filter((work) => work.artist === artist.name)
-                      .slice(0, 3)
-                      .map((work) => (
-                        <div
-                          key={work.id}
-                          className="aspect-square rounded-lg overflow-hidden bg-muted"
-                        >
-                          <img
-                            src={work.image}
-                            alt={work.title}
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                      ))}
-                  </div>
-                  <Button className="w-full mt-4" variant="outline">
-                    Ver Portfólio Completo
-                  </Button>
                 </CardContent>
               </Card>
             ))}

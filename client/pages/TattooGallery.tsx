@@ -165,7 +165,7 @@ export default function TattooGallery() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">
+          <h1 className="text-2xl font-bold text-foreground" style={{ fontFamily: 'Lobster, cursive' }}>
             Galeria de Trabalhos
           </h1>
           <p className="text-muted-foreground">

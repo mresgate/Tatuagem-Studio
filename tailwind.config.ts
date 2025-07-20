@@ -85,6 +85,21 @@ export default {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
       },
+      fontSize: {
+        xs: "1rem",      // ~16px
+        sm: "1.125rem", // ~18px
+        base: "1.25rem", // ~20px
+        lg: "1.5rem",   // ~24px
+        xl: "1.75rem",  // ~28px
+        "2xl": "2.125rem", // ~34px
+        "3xl": "2.5rem",   // ~40px
+        "4xl": "3rem",     // ~48px
+        "5xl": "3.75rem",  // ~60px
+        "6xl": "4.5rem",   // ~72px
+        "7xl": "6rem",     // ~96px
+        "8xl": "8rem",     // ~128px
+        "9xl": "10rem",    // ~160px
+      },
     },
   },
   plugins: [require("tailwindcss-animate")],

@@ -4,57 +4,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Search, Filter, Plus, MoreVertical, Star } from "lucide-react";
-
-const tattooers = [
-  {
-    id: 1,
-    name: "Carlos Silva",
-    specialty: "Realismo",
-    rating: 4.9,
-    sessions: 156,
-    revenue: "€ 23.450",
-    status: "Online",
-    avatar: "/placeholder.svg",
-    nextSession: "Hoje, 14:00",
-    completedToday: 3,
-  },
-  {
-    id: 2,
-    name: "Marina Santos",
-    specialty: "Old School",
-    rating: 4.8,
-    sessions: 134,
-    revenue: "€ 19.230",
-    status: "Ocupado",
-    avatar: "/placeholder.svg",
-    nextSession: "Hoje, 15:30",
-    completedToday: 2,
-  },
-  {
-    id: 3,
-    name: "Rafael Costa",
-    specialty: "Tribal",
-    rating: 4.7,
-    sessions: 89,
-    revenue: "€ 15.680",
-    status: "Offline",
-    avatar: "/placeholder.svg",
-    nextSession: "Amanhã, 09:00",
-    completedToday: 1,
-  },
-  {
-    id: 4,
-    name: "Ana Paula",
-    specialty: "Minimalista",
-    rating: 4.9,
-    sessions: 201,
-    revenue: "€ 28.900",
-    status: "Online",
-    avatar: "/placeholder.svg",
-    nextSession: "Hoje, 16:00",
-    completedToday: 4,
-  },
-];
+import { useEffect, useState } from "react";
+import { getTattooArtists, TattooArtist, addTattooArtist, removeTattooArtist, canAddTattooArtist } from "../lib/tattooArtists";
 
 const recentSessions = [
   {
@@ -87,12 +38,43 @@ const recentSessions = [
 ];
 
 export default function TattooersPanel() {
+  const [tattooers, setTattooers] = useState<TattooArtist[]>([]);
+
+  useEffect(() => {
+    setTattooers(getTattooArtists());
+  }, []);
+
+  // Função para adicionar tatuadora (exemplo simplificado)
+  const handleAdd = () => {
+    if (!canAddTattooArtist()) return;
+    const name = prompt("Nome da tatuadora:");
+    if (!name) return;
+    const specialty = prompt("Especialidade:") || "";
+    const newArtist: TattooArtist = {
+      id: Date.now().toString(),
+      name,
+      specialty,
+      avatar: "/placeholder.svg",
+    };
+    if (addTattooArtist(newArtist)) {
+      setTattooers(getTattooArtists());
+    } else {
+      alert("Limite de 3 tatuadoras atingido!");
+    }
+  };
+
+  // Função para remover tatuadora
+  const handleRemove = (id: string) => {
+    removeTattooArtist(id);
+    setTattooers(getTattooArtists());
+  };
+
   return (
     <div className="flex flex-1 flex-col space-y-6 p-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">
+          <h1 className="text-2xl font-bold text-foreground" style={{ fontFamily: 'Lobster, cursive' }}>
             Painel de Controle - Tatuadoras
           </h1>
           <p className="text-muted-foreground">
@@ -104,9 +86,9 @@ export default function TattooersPanel() {
             <Filter className="h-4 w-4 mr-2" />
             Filtros
           </Button>
-          <Button size="sm">
+          <Button size="sm" onClick={handleAdd} disabled={!canAddTattooArtist()}>
             <Plus className="h-4 w-4 mr-2" />
-            Novo Tatuador
+            Nova Tatuadora
           </Button>
         </div>
       </div>
@@ -172,15 +154,6 @@ export default function TattooersPanel() {
                               .join("")}
                           </AvatarFallback>
                         </Avatar>
-                        <div
-                          className={`absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-card ${
-                            tattooer.status === "Online"
-                              ? "bg-green-500"
-                              : tattooer.status === "Ocupado"
-                                ? "bg-yellow-500"
-                                : "bg-gray-500"
-                          }`}
-                        />
                       </div>
                       <div>
                         <h3 className="font-semibold text-foreground">
@@ -189,34 +162,9 @@ export default function TattooersPanel() {
                         <p className="text-sm text-muted-foreground">
                           {tattooer.specialty}
                         </p>
-                        <div className="flex items-center space-x-2 mt-1">
-                          <div className="flex items-center">
-                            <Star className="h-3 w-3 fill-primary text-primary mr-1" />
-                            <span className="text-xs text-muted-foreground">
-                              {tattooer.rating}
-                            </span>
-                          </div>
-                          <span className="text-xs text-muted-foreground">
-                            • {tattooer.sessions} sessões
-                          </span>
-                        </div>
                       </div>
                     </div>
-                    <div className="text-right">
-                      <div className="text-lg font-semibold text-primary">
-                        {tattooer.revenue}
-                      </div>
-                      <p className="text-xs text-muted-foreground">
-                        {tattooer.nextSession}
-                      </p>
-                      <Badge
-                        variant="secondary"
-                        className="mt-1 bg-primary/20 text-primary"
-                      >
-                        {tattooer.completedToday} hoje
-                      </Badge>
-                    </div>
-                    <Button variant="ghost" size="sm">
+                    <Button variant="ghost" size="sm" onClick={() => handleRemove(tattooer.id)}>
                       <MoreVertical className="h-4 w-4" />
                     </Button>
                   </div>

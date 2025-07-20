@@ -80,8 +80,8 @@ export default function HomePage() {
       {/* Hero Section */}
       <div className="relative overflow-hidden rounded-lg bg-gradient-to-r from-primary/20 to-primary/5 p-8">
         <div className="relative z-10">
-          <h1 className="text-4xl font-bold text-foreground mb-4">
-            Bem-vindo ao Tatuagem Studio
+          <h1 className="text-4xl font-bold text-foreground mb-8 mt-4" style={{ fontFamily: 'Lobster, cursive' }}>
+            Lisbon Tattoo Artist
           </h1>
           <p className="text-xl text-muted-foreground mb-6 max-w-2xl">
             Sistema completo de gerenciamento para seu estúdio de tatuagem.

@@ -263,8 +263,8 @@ export default function Payments() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">
-            Gestão Financeira
+          <h1 className="text-2xl font-bold text-foreground" style={{ fontFamily: 'Lobster, cursive' }}>
+            Pagamentos e Recebimentos
           </h1>
           <p className="text-muted-foreground">
             Controle completo das finanças do estúdio

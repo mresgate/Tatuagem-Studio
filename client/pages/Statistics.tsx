@@ -152,8 +152,8 @@ export default function Statistics() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">
-            Estatísticas e Análises
+          <h1 className="text-2xl font-bold text-foreground mb-6" style={{ fontFamily: 'Lobster, cursive' }}>
+            Estatísticas do Estúdio
           </h1>
           <p className="text-muted-foreground">
             Insights detalhados sobre performance do estúdio

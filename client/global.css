@@ -9,22 +9,22 @@
    * A different format will require also updating the theme in tailwind.config.ts.
   */
   :root {
-    --background: 217 19% 12%;
+    --background: 0 0% 8%;
     --foreground: 210 20% 98%;
 
-    --card: 217 19% 15%;
+    --card: 0 0% 10%;
     --card-foreground: 210 20% 98%;
 
-    --popover: 217 19% 15%;
+    --popover: 0 0% 10%;
     --popover-foreground: 210 20% 98%;
 
     --primary: 45 93% 47%;
     --primary-foreground: 217 19% 12%;
 
-    --secondary: 217 19% 18%;
+    --secondary: 0 0% 13%;
     --secondary-foreground: 210 20% 98%;
 
-    --muted: 217 19% 18%;
+    --muted: 0 0% 13%;
     --muted-foreground: 215 20.2% 65.1%;
 
     --accent: 45 93% 47%;
@@ -33,46 +33,39 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 217 19% 25%;
-    --input: 217 19% 20%;
+    --border: 0 0% 18%;
+    --input: 0 0% 13%;
     --ring: 45 93% 47%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 217 19% 10%;
-
+    --sidebar-background: 0 0% 5%;
     --sidebar-foreground: 210 20% 98%;
-
     --sidebar-primary: 45 93% 47%;
-
     --sidebar-primary-foreground: 217 19% 12%;
-
-    --sidebar-accent: 217 19% 15%;
-
+    --sidebar-accent: 0 0% 10%;
     --sidebar-accent-foreground: 210 20% 98%;
-
-    --sidebar-border: 217 19% 20%;
-
+    --sidebar-border: 0 0% 13%;
     --sidebar-ring: 45 93% 47%;
   }
 
   .dark {
-    --background: 217 19% 8%;
+    --background: 0 0% 5%;
     --foreground: 210 20% 98%;
 
-    --card: 217 19% 12%;
+    --card: 0 0% 8%;
     --card-foreground: 210 20% 98%;
 
-    --popover: 217 19% 12%;
+    --popover: 0 0% 8%;
     --popover-foreground: 210 20% 98%;
 
     --primary: 45 93% 47%;
     --primary-foreground: 217 19% 12%;
 
-    --secondary: 217 19% 15%;
+    --secondary: 0 0% 10%;
     --secondary-foreground: 210 20% 98%;
 
-    --muted: 217 19% 15%;
+    --muted: 0 0% 10%;
     --muted-foreground: 215 20.2% 65.1%;
 
     --accent: 45 93% 47%;
@@ -81,16 +74,16 @@
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 217 19% 20%;
-    --input: 217 19% 15%;
+    --border: 0 0% 13%;
+    --input: 0 0% 10%;
     --ring: 45 93% 47%;
-    --sidebar-background: 217 19% 7%;
+    --sidebar-background: 0 0% 3%;
     --sidebar-foreground: 210 20% 98%;
     --sidebar-primary: 45 93% 47%;
     --sidebar-primary-foreground: 217 19% 12%;
-    --sidebar-accent: 217 19% 12%;
+    --sidebar-accent: 0 0% 8%;
     --sidebar-accent-foreground: 210 20% 98%;
-    --sidebar-border: 217 19% 15%;
+    --sidebar-border: 0 0% 10%;
     --sidebar-ring: 45 93% 47%;
   }
 }
@@ -103,4 +96,14 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+.titulo-gradient {
+  background: linear-gradient(90deg, #b08d57 0%, #a97c50 30%, #7c5c3e 60%, #5a3c2e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+  text-shadow: 2px 2px 8px #3a2a1a, 0 0 2px #b08d57;
+  font-family: 'Lobster', cursive;
 }

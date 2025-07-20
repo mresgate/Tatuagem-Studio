@@ -3,6 +3,16 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogClose,
+} from "@/components/ui/dialog";
 
 export default function Login() {
   const [rememberMe, setRememberMe] = useState(false);
@@ -15,24 +25,48 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex">
+    <div className="min-h-screen h-screen bg-background flex items-center justify-center overflow-hidden">
       {/* Left side - Image */}
-      <div className="hidden lg:flex lg:w-1/2 relative">
+      <div className="hidden lg:flex lg:w-1/2 relative h-full">
         <img
-          src="https://cdn.builder.io/api/v1/image/assets%2F9b4a942215ec4d4c922a76d629aeadf5%2F055671f6b59f4624803d3fa605cb8b7f?format=webp&width=800"
-          alt="Tatuador trabalhando"
+          src="/imagem%20login.png"
+          alt="Arte de tatuagem"
           className="w-full h-full object-cover"
         />
       </div>
 
       {/* Right side - Login Form */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-8">
+      <div className="w-full lg:w-1/2 h-full flex items-center justify-center p-8">
         <div className="w-full max-w-md space-y-6">
           {/* Header */}
           <div className="text-center space-y-2">
-            <h1 className="text-3xl font-bold text-foreground">
-              Tatuagem Studio
-            </h1>
+            <div className="text-center mb-10">
+              <span
+                className="block text-7xl font-bold leading-none"
+                style={{
+                  fontFamily: 'Lobster, cursive',
+                  background: 'linear-gradient(90deg, #a86c3d 0%, #c79256 40%, #c0532d 70%, #1e3a48 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  textShadow: '2px 2px 8px #3a3a3a',
+                }}
+              >
+                LISBON
+              </span>
+              <span
+                className="block text-5xl font-bold leading-none mt-2"
+                style={{
+                  fontFamily: 'Lobster, cursive',
+                  background: 'linear-gradient(90deg, #a86c3d 0%, #c79256 40%, #c0532d 70%, #1e3a48 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  textShadow: '2px 2px 8px #3a3a3a',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                TATTOO ARTIST
+              </span>
+            </div>
             <h2 className="text-2xl font-semibold text-foreground">
               Bem-vindo(a) de volta
             </h2>

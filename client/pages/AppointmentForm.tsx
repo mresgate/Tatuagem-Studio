@@ -25,46 +25,8 @@ import {
   Star,
   MapPin,
 } from "lucide-react";
-import { useState } from "react";
-
-const tattooers = [
-  {
-    id: 1,
-    name: "Carlos Silva",
-    specialty: "Realismo",
-    rating: 4.9,
-    price: "€ 150/h",
-    avatar: "/placeholder.svg",
-    available: true,
-  },
-  {
-    id: 2,
-    name: "Ana Paula",
-    specialty: "Minimalista",
-    rating: 4.8,
-    price: "€ 120/h",
-    avatar: "/placeholder.svg",
-    available: true,
-  },
-  {
-    id: 3,
-    name: "Rafael Costa",
-    specialty: "Oriental",
-    rating: 4.7,
-    price: "€ 140/h",
-    avatar: "/placeholder.svg",
-    available: false,
-  },
-  {
-    id: 4,
-    name: "Marina Santos",
-    specialty: "Old School",
-    rating: 4.8,
-    price: "€ 130/h",
-    avatar: "/placeholder.svg",
-    available: true,
-  },
-];
+import { useState, useEffect, DragEvent } from "react";
+import { getTattooArtists, TattooArtist } from "../lib/tattooArtists";
 
 const timeSlots = [
   "09:00",
@@ -108,6 +70,26 @@ export default function AppointmentForm() {
   const [selectedTattooer, setSelectedTattooer] = useState<string>("");
   const [selectedTime, setSelectedTime] = useState<string>("");
   const [formStep, setFormStep] = useState(1);
+  const [tattooers, setTattooers] = useState<TattooArtist[]>([]);
+  const [referenceFiles, setReferenceFiles] = useState<File[]>([]);
+  const [termsAccepted, setTermsAccepted] = useState(false);
+  const [age, setAge] = useState<string>("");
+  const [ageError, setAgeError] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [tattooExperience, setTattooExperience] = useState("no");
+  const [tattooStyle, setTattooStyle] = useState("");
+  const [bodyPart, setBodyPart] = useState("");
+  const [tattooSize, setTattooSize] = useState("");
+  const [tattooDuration, setTattooDuration] = useState("");
+  const [tattooDescription, setTattooDescription] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState("card");
+
+  useEffect(() => {
+    setTattooers(getTattooArtists());
+  }, []);
 
   const handleNext = () => {
     setFormStep(formStep + 1);
@@ -117,12 +99,64 @@ export default function AppointmentForm() {
     setFormStep(formStep - 1);
   };
 
+  // Função para lidar com seleção de arquivos
+  const handleReferenceChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      const filesArray = Array.from(e.target.files);
+      setReferenceFiles((prev) => [...prev, ...filesArray]);
+    }
+  };
+
+  // Função para lidar com drag and drop
+  const handleDrop = (e: DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    if (e.dataTransfer.files) {
+      const filesArray = Array.from(e.dataTransfer.files).filter((file) =>
+        ["image/png", "image/jpeg"].includes(file.type)
+      );
+      setReferenceFiles((prev) => [...prev, ...filesArray]);
+    }
+  };
+
+  const handleRemoveReference = (index: number) => {
+    setReferenceFiles((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const handleConfirm = () => {
+    const agendamento = {
+      firstName,
+      lastName,
+      email,
+      phone,
+      age,
+      tattooExperience,
+      selectedTattooer,
+      selectedDate: selectedDate ? selectedDate.toISOString() : null,
+      selectedTime,
+      tattooStyle,
+      bodyPart,
+      tattooSize,
+      tattooDuration,
+      tattooDescription,
+      referenceFiles: referenceFiles.map(f => f.name),
+      paymentMethod,
+      status: 'Pendente',
+    };
+    // Histórico por cliente (agrupado por email)
+    const historico = JSON.parse(localStorage.getItem('historicoAgendamentos') || '{}');
+    if (!historico[email]) historico[email] = [];
+    historico[email].push(agendamento);
+    localStorage.setItem('historicoAgendamentos', JSON.stringify(historico));
+    // Limpar formulário (opcional)
+    setFirstName(""); setLastName(""); setEmail(""); setPhone(""); setAge(""); setTattooExperience("no"); setSelectedTattooer(""); setSelectedDate(new Date()); setSelectedTime(""); setTattooStyle(""); setBodyPart(""); setTattooSize(""); setTattooDuration(""); setTattooDescription(""); setReferenceFiles([]); setPaymentMethod("card"); setFormStep(1);
+  };
+
   return (
     <div className="flex flex-1 flex-col space-y-6 p-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">
+          <h1 className="text-2xl font-bold text-foreground" style={{ fontFamily: 'Lobster, cursive' }}>
             Agendar Sessão de Tatuagem
           </h1>
           <p className="text-muted-foreground">
@@ -185,6 +219,8 @@ export default function AppointmentForm() {
                         id="firstName"
                         placeholder="Seu nome"
                         className="bg-input border-border"
+                        value={firstName}
+                        onChange={e => setFirstName(e.target.value)}
                       />
                     </div>
                     <div className="space-y-2">
@@ -193,6 +229,8 @@ export default function AppointmentForm() {
                         id="lastName"
                         placeholder="Seu sobrenome"
                         className="bg-input border-border"
+                        value={lastName}
+                        onChange={e => setLastName(e.target.value)}
                       />
                     </div>
                   </div>
@@ -204,6 +242,8 @@ export default function AppointmentForm() {
                         type="email"
                         placeholder="seu@email.com"
                         className="bg-input border-border"
+                        value={email}
+                        onChange={e => setEmail(e.target.value)}
                       />
                     </div>
                     <div className="space-y-2">
@@ -212,6 +252,8 @@ export default function AppointmentForm() {
                         id="phone"
                         placeholder="(11) 99999-9999"
                         className="bg-input border-border"
+                        value={phone}
+                        onChange={e => setPhone(e.target.value)}
                       />
                     </div>
                   </div>
@@ -222,11 +264,24 @@ export default function AppointmentForm() {
                       type="number"
                       placeholder="18+"
                       className="bg-input border-border"
+                      value={age}
+                      min={1}
+                      onChange={e => {
+                        setAge(e.target.value);
+                        if (e.target.value && Number(e.target.value) < 18) {
+                          setAgeError("É necessário ter 18 anos ou mais para agendar.");
+                        } else {
+                          setAgeError("");
+                        }
+                      }}
                     />
                   </div>
+                  {ageError && (
+                    <p className="text-xs text-red-500 mt-1">{ageError}</p>
+                  )}
                   <div className="space-y-3">
                     <Label>Você já fez tatuagem antes?</Label>
-                    <RadioGroup defaultValue="no">
+                    <RadioGroup value={tattooExperience} onValueChange={setTattooExperience}>
                       <div className="flex items-center space-x-2">
                         <RadioGroupItem value="yes" id="tattoo-yes" />
                         <Label htmlFor="tattoo-yes">
@@ -242,13 +297,9 @@ export default function AppointmentForm() {
                     </RadioGroup>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <Checkbox id="terms" />
+                    <Checkbox id="terms" checked={termsAccepted} onCheckedChange={val => setTermsAccepted(val === true)} />
                     <Label htmlFor="terms" className="text-sm">
-                      Concordo com os{" "}
-                      <span className="text-primary">termos de serviço</span> e{" "}
-                      <span className="text-primary">
-                        política de privacidade
-                      </span>
+                      Concordo com os <span className="font-bold">termos de serviço</span> e <span className="font-bold">política de privacidade</span>
                     </Label>
                   </div>
                 </div>
@@ -258,7 +309,7 @@ export default function AppointmentForm() {
               {formStep === 2 && (
                 <div className="space-y-6">
                   <div className="space-y-4">
-                    <Label>Escolha seu Tatuador</Label>
+                    <Label>Escolha sua Tatuadora</Label>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {tattooers.map((tattooer) => (
                         <div
@@ -267,47 +318,21 @@ export default function AppointmentForm() {
                             selectedTattooer === tattooer.name
                               ? "border-primary bg-primary/10"
                               : "border-border hover:border-primary/50"
-                          } ${!tattooer.available ? "opacity-50" : ""}`}
-                          onClick={() =>
-                            tattooer.available &&
-                            setSelectedTattooer(tattooer.name)
-                          }
+                          }`}
+                          onClick={() => setSelectedTattooer(tattooer.name)}
                         >
-                          <div className="flex items-center space-x-3">
-                            <Avatar>
-                              <AvatarImage
-                                src={tattooer.avatar}
-                                alt={tattooer.name}
-                              />
-                              <AvatarFallback>
-                                {tattooer.name
-                                  .split(" ")
-                                  .map((n) => n[0])
-                                  .join("")}
-                              </AvatarFallback>
-                            </Avatar>
-                            <div className="flex-1">
-                              <h3 className="font-semibold text-foreground">
-                                {tattooer.name}
-                              </h3>
-                              <p className="text-sm text-muted-foreground">
-                                {tattooer.specialty}
-                              </p>
-                              <div className="flex items-center justify-between mt-1">
-                                <div className="flex items-center space-x-1">
-                                  <Star className="h-3 w-3 fill-primary text-primary" />
-                                  <span className="text-xs text-muted-foreground">
-                                    {tattooer.rating}
-                                  </span>
-                                </div>
-                                <span className="text-sm font-medium text-primary">
-                                  {tattooer.price}
-                                </span>
-                              </div>
-                            </div>
-                            {!tattooer.available && (
-                              <Badge variant="secondary">Indisponível</Badge>
-                            )}
+                          <Avatar>
+                            <AvatarImage src={tattooer.avatar} alt={tattooer.name} />
+                            <AvatarFallback>
+                              {tattooer.name
+                                .split(" ")
+                                .map((n) => n[0])
+                                .join("")}
+                            </AvatarFallback>
+                          </Avatar>
+                          <div className="flex-1">
+                            <h3 className="font-semibold text-foreground">{tattooer.name}</h3>
+                            <p className="text-sm text-muted-foreground">{tattooer.specialty}</p>
                           </div>
                         </div>
                       ))}
@@ -352,7 +377,7 @@ export default function AppointmentForm() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label>Estilo da Tatuagem</Label>
-                      <Select>
+                      <Select value={tattooStyle} onValueChange={setTattooStyle}>
                         <SelectTrigger className="bg-input border-border">
                           <SelectValue placeholder="Selecione o estilo" />
                         </SelectTrigger>
@@ -367,7 +392,7 @@ export default function AppointmentForm() {
                     </div>
                     <div className="space-y-2">
                       <Label>Parte do Corpo</Label>
-                      <Select>
+                      <Select value={bodyPart} onValueChange={setBodyPart}>
                         <SelectTrigger className="bg-input border-border">
                           <SelectValue placeholder="Onde será a tatuagem?" />
                         </SelectTrigger>
@@ -384,7 +409,7 @@ export default function AppointmentForm() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label>Tamanho Aproximado</Label>
-                      <Select>
+                      <Select value={tattooSize} onValueChange={setTattooSize}>
                         <SelectTrigger className="bg-input border-border">
                           <SelectValue placeholder="Tamanho" />
                         </SelectTrigger>
@@ -404,7 +429,7 @@ export default function AppointmentForm() {
                     </div>
                     <div className="space-y-2">
                       <Label>Duração Estimada</Label>
-                      <Select>
+                      <Select value={tattooDuration} onValueChange={setTattooDuration}>
                         <SelectTrigger className="bg-input border-border">
                           <SelectValue placeholder="Tempo" />
                         </SelectTrigger>
@@ -424,17 +449,59 @@ export default function AppointmentForm() {
                       id="description"
                       placeholder="Descreva sua ideia de tatuagem em detalhes..."
                       className="bg-input border-border min-h-[100px]"
+                      value={tattooDescription}
+                      onChange={e => setTattooDescription(e.target.value)}
                     />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="references">Referências (opcional)</Label>
-                    <div className="border-2 border-dashed border-border rounded-lg p-6 text-center">
-                      <p className="text-muted-foreground">
-                        Arraste imagens aqui ou clique para enviar
-                      </p>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        PNG, JPG até 10MB
-                      </p>
+                    <input
+                      id="references"
+                      type="file"
+                      accept="image/png, image/jpeg"
+                      className="hidden"
+                      multiple
+                      onChange={handleReferenceChange}
+                    />
+                    <div
+                      className="border-2 border-dashed border-border rounded-lg p-6 text-center cursor-pointer min-h-[120px] flex flex-col items-center justify-center"
+                      onClick={() => document.getElementById('references')?.click()}
+                      onDrop={handleDrop}
+                      onDragOver={(e) => e.preventDefault()}
+                    >
+                      {referenceFiles.length === 0 ? (
+                        <>
+                          <p className="text-muted-foreground">
+                            Arraste imagens aqui ou clique para enviar
+                          </p>
+                          <p className="text-xs text-muted-foreground mt-1">
+                            PNG, JPG até 10MB
+                          </p>
+                        </>
+                      ) : (
+                        <div className="flex flex-wrap gap-4 justify-center">
+                          {referenceFiles.map((file, idx) => (
+                            <div key={idx} className="relative group">
+                              <img
+                                src={URL.createObjectURL(file)}
+                                alt={file.name}
+                                className="w-20 h-20 object-cover rounded shadow border"
+                              />
+                              <button
+                                type="button"
+                                className="absolute top-0 right-0 bg-red-600 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs opacity-80 group-hover:opacity-100"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleRemoveReference(idx);
+                                }}
+                                title="Remover"
+                              >
+                                ×
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -450,46 +517,79 @@ export default function AppointmentForm() {
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
                         <span className="text-muted-foreground">Cliente:</span>
-                        <span className="text-foreground">João Silva</span>
+                        <span className="text-foreground">{firstName} {lastName}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-muted-foreground">Tatuador:</span>
-                        <span className="text-foreground">
-                          {selectedTattooer}
-                        </span>
+                        <span className="text-muted-foreground">Email:</span>
+                        <span className="text-foreground">{email}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Telefone:</span>
+                        <span className="text-foreground">{phone}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Idade:</span>
+                        <span className="text-foreground">{age}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Tatuador(a):</span>
+                        <span className="text-foreground">{selectedTattooer}</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-muted-foreground">Data:</span>
-                        <span className="text-foreground">
-                          {selectedDate?.toLocaleDateString("pt-BR")}
-                        </span>
+                        <span className="text-foreground">{selectedDate?.toLocaleDateString("pt-BR")}</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-muted-foreground">Horário:</span>
                         <span className="text-foreground">{selectedTime}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-muted-foreground">Duração:</span>
-                        <span className="text-foreground">3 horas</span>
+                        <span className="text-muted-foreground">Estilo:</span>
+                        <span className="text-foreground">{tattooStyle}</span>
                       </div>
-                      <hr className="border-border" />
-                      <div className="flex justify-between font-semibold">
-                        <span className="text-foreground">Total:</span>
-                        <span className="text-primary">€ 450,00</span>
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Parte do Corpo:</span>
+                        <span className="text-foreground">{bodyPart}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Tamanho:</span>
+                        <span className="text-foreground">{tattooSize}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Duração:</span>
+                        <span className="text-foreground">{tattooDuration}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Descrição:</span>
+                        <span className="text-foreground">{tattooDescription}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Referências:</span>
+                        <span className="text-foreground">
+                          {referenceFiles.length > 0 ? referenceFiles.map(f => f.name).join(", ") : "Nenhuma"}
+                        </span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">Forma de Pagamento:</span>
+                        <span className="text-foreground">
+                          {paymentMethod === "card" && "Cartão de Crédito/Débito"}
+                          {paymentMethod === "mbway" && "MBWay"}
+                          {paymentMethod === "cash" && "Dinheiro (no local)"}
+                        </span>
                       </div>
                     </div>
                   </div>
 
                   <div className="space-y-4">
                     <Label>Forma de Pagamento</Label>
-                    <RadioGroup defaultValue="card">
+                    <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod}>
                       <div className="flex items-center space-x-2">
                         <RadioGroupItem value="card" id="card" />
                         <Label htmlFor="card">Cartão de Crédito/Débito</Label>
                       </div>
                       <div className="flex items-center space-x-2">
-                        <RadioGroupItem value="pix" id="pix" />
-                        <Label htmlFor="pix">PIX</Label>
+                        <RadioGroupItem value="mbway" id="mbway" />
+                        <Label htmlFor="mbway">MBWay</Label>
                       </div>
                       <div className="flex items-center space-x-2">
                         <RadioGroupItem value="cash" id="cash" />
@@ -528,9 +628,11 @@ export default function AppointmentForm() {
                   Anterior
                 </Button>
                 {formStep < 4 ? (
-                  <Button onClick={handleNext}>Próximo</Button>
+                  <Button onClick={handleNext} disabled={formStep === 1 && (!termsAccepted || !age || Number(age) < 18)}>
+                    Próximo
+                  </Button>
                 ) : (
-                  <Button>Confirmar Agendamento</Button>
+                  <Button onClick={handleConfirm}>Confirmar Agendamento</Button>
                 )}
               </div>
             </CardContent>
@@ -551,7 +653,7 @@ export default function AppointmentForm() {
                 <MapPin className="h-5 w-5 text-primary mt-0.5" />
                 <div>
                   <p className="text-sm font-medium text-foreground">
-                    Tatuagem Studio
+                    Lisbon Tattoo Artist
                   </p>
                   <p className="text-xs text-muted-foreground">
                     Rua das Artes, 123
@@ -591,10 +693,10 @@ export default function AppointmentForm() {
               <p className="text-sm text-muted-foreground">
                 Nossa equipe está aqui para ajudar você.
               </p>
-              <Button variant="outline" className="w-full">
+              <Button variant="outline" className="w-full" onClick={() => window.location.href = "/chat-online"}>
                 Chat Online
               </Button>
-              <Button variant="outline" className="w-full">
+              <Button variant="outline" className="w-full" onClick={() => window.open("https://wa.me/5511999999999", "_blank") }>
                 WhatsApp
               </Button>
               <p className="text-xs text-center text-muted-foreground">
