@@ -9,6 +9,7 @@
    * A different format will require also updating the theme in tailwind.config.ts.
   */
   :root {
+    --app-height: 100vh;
     --background: 0 0% 8%;
     --foreground: 210 20% 98%;
 
@@ -97,25 +98,39 @@
   }
 
   html {
-    /* Prevent elastic scrolling bounce on iOS at the page level */
+    min-height: 100%;
     height: -webkit-fill-available;
+    overflow-x: hidden;
+    background-color: hsl(var(--background));
     /* Smooth font rendering on webkit */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  body,
+  #root {
+    min-height: 100%;
+    min-height: -webkit-fill-available;
+  }
+
   body {
     @apply bg-background text-foreground;
-    /* Use min-height with webkit fallback for iOS Safari */
     min-height: 100vh;
     min-height: -webkit-fill-available;
     min-height: 100dvh;
+    min-height: var(--app-height);
     /* Prevent horizontal scroll on iOS */
     overflow-x: hidden;
     /* Momentum scrolling on iOS */
     -webkit-overflow-scrolling: touch;
     /* Prevent text size adjustment in iOS */
     -webkit-text-size-adjust: 100%;
+    touch-action: pan-y pinch-zoom;
+    overscroll-behavior-y: none;
+  }
+
+  #root {
+    isolation: isolate;
   }
 
   /* Fix inputs on iOS: font-size ≥ 16px prevents auto-zoom on focus */
@@ -143,16 +158,28 @@
   [class*="overflow-"] {
     -webkit-overflow-scrolling: touch;
   }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
 }
 
 .titulo-gradient {
-  background: linear-gradient(90deg, #b08d57 0%, #a97c50 30%, #7c5c3e 60%, #5a3c2e 100%);
+  background: linear-gradient(
+    90deg,
+    #b08d57 0%,
+    #a97c50 30%,
+    #7c5c3e 60%,
+    #5a3c2e 100%
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   text-fill-color: transparent;
   text-shadow: 2px 2px 1px rgba(0, 0, 0, 0.4);
-  font-family: 'Lobster', cursive;
+  font-family: "Lobster", cursive;
 }
 
 /* iOS safe area utilities */
@@ -165,12 +192,24 @@
 }
 
 /* Fix for iOS h-screen: use dvh with vh fallback */
+.h-screen,
 .h-screen-safe {
   height: 100vh;
+  height: -webkit-fill-available;
   height: 100dvh;
+  height: var(--app-height);
 }
 
+.min-h-screen,
 .min-h-screen-safe {
   min-height: 100vh;
   min-height: 100dvh;
+  min-height: -webkit-fill-available;
+  min-height: var(--app-height);
+}
+
+.ios-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y pinch-zoom;
 }

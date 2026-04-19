@@ -6,15 +6,17 @@ import { createRoot } from "react-dom/client";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
-import { useState } from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  useLocation,
+  Navigate,
+} from "react-router-dom";
+import { useEffect, useState } from "react";
 import { Sidebar, SidebarContent } from "@/components/sidebar";
 import { Menu, Calendar } from "lucide-react";
-import {
-  Sheet,
-  SheetContent,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import Dashboard from "@/pages/Dashboard";
 import Login from "@/pages/Login";
 import TattooersPanel from "@/pages/TattooersPanel";
@@ -57,6 +59,39 @@ const AppContent = () => {
   const isLoginPage = location.pathname === "/login";
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  useEffect(() => {
+    let animationFrame = 0;
+
+    const updateViewportHeight = () => {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = window.requestAnimationFrame(() => {
+        const viewportHeight =
+          window.visualViewport?.height ?? window.innerHeight;
+        document.documentElement.style.setProperty(
+          "--app-height",
+          `${viewportHeight}px`,
+        );
+      });
+    };
+
+    updateViewportHeight();
+
+    const visualViewport = window.visualViewport;
+
+    window.addEventListener("resize", updateViewportHeight);
+    window.addEventListener("orientationchange", updateViewportHeight);
+    visualViewport?.addEventListener("resize", updateViewportHeight);
+    visualViewport?.addEventListener("scroll", updateViewportHeight);
+
+    return () => {
+      cancelAnimationFrame(animationFrame);
+      window.removeEventListener("resize", updateViewportHeight);
+      window.removeEventListener("orientationchange", updateViewportHeight);
+      visualViewport?.removeEventListener("resize", updateViewportHeight);
+      visualViewport?.removeEventListener("scroll", updateViewportHeight);
+    };
+  }, []);
+
   if (isLoginPage) {
     return (
       <Routes>
@@ -71,31 +106,44 @@ const AppContent = () => {
   }
 
   return (
-    <div className="flex bg-background" style={{ height: '100vh', height: '100dvh' as any }}>
+    <div className="flex min-h-screen-safe bg-background lg:h-screen-safe lg:overflow-hidden">
       {/* Desktop Sidebar */}
       <div className="hidden lg:block">
         <Sidebar />
       </div>
 
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden" style={{ minWidth: 0 }}>
+      <div className="flex min-w-0 flex-1 flex-col lg:min-h-0">
         {/* Header */}
-        <header className="w-full h-20 lg:h-32 bg-sidebar border-b border-sidebar-border flex items-center px-4 lg:px-8 justify-between flex-shrink-0" style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
+        <header
+          className="sticky top-0 z-40 flex h-20 w-full flex-shrink-0 items-center justify-between border-b border-sidebar-border bg-sidebar px-4 lg:h-32 lg:px-8"
+          style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
+        >
           <div className="flex items-center gap-4">
             {/* Mobile Menu Toggle */}
             <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="lg:hidden text-sidebar-foreground">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="lg:hidden text-sidebar-foreground"
+                >
                   <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="p-0 border-r-sidebar-border bg-sidebar w-64">
+              <SheetContent
+                side="left"
+                className="p-0 border-r-sidebar-border bg-sidebar w-64"
+              >
                 <SidebarContent onClose={() => setIsMobileMenuOpen(false)} />
               </SheetContent>
             </Sheet>
-            
+
             {/* Brand/Mobile Title */}
             <div className="lg:hidden">
-              <h1 className="text-lg font-bold titulo-gradient leading-tight" style={{ fontFamily: 'Lobster, cursive' }}>
+              <h1
+                className="text-lg font-bold titulo-gradient leading-tight"
+                style={{ fontFamily: "Lobster, cursive" }}
+              >
                 Artist Agendor
               </h1>
             </div>
@@ -106,7 +154,10 @@ const AppContent = () => {
             <div className="hidden sm:flex items-center gap-2">
               <Dialog>
                 <DialogTrigger asChild>
-                  <Button size="lg" className="rounded-full bg-yellow-600 text-black font-semibold px-4 lg:px-6">
+                  <Button
+                    size="lg"
+                    className="rounded-full bg-yellow-600 text-black font-semibold px-4 lg:px-6"
+                  >
                     Agendar
                   </Button>
                 </DialogTrigger>
@@ -120,11 +171,21 @@ const AppContent = () => {
                   <form className="space-y-4">
                     <div>
                       <Label htmlFor="nome">Nome</Label>
-                      <Input id="nome" type="text" placeholder="Seu nome" required />
+                      <Input
+                        id="nome"
+                        type="text"
+                        placeholder="Seu nome"
+                        required
+                      />
                     </div>
                     <div>
                       <Label htmlFor="email">Email</Label>
-                      <Input id="email" type="email" placeholder="seu@email.com" required />
+                      <Input
+                        id="email"
+                        type="email"
+                        placeholder="seu@email.com"
+                        required
+                      />
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
@@ -137,7 +198,10 @@ const AppContent = () => {
                       </div>
                     </div>
                     <DialogFooter>
-                      <Button type="submit" className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
+                      <Button
+                        type="submit"
+                        className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
+                      >
                         Enviar Pedido
                       </Button>
                     </DialogFooter>
@@ -149,8 +213,12 @@ const AppContent = () => {
             {/* User Profile */}
             <div className="flex items-center bg-black/60 rounded-lg px-2 lg:px-3 py-1">
               <div className="hidden md:flex flex-col mr-2 text-right">
-                <span className="font-bold text-white text-xs lg:text-sm leading-tight">Marina Costa</span>
-                <span className="text-[10px] lg:text-xs text-yellow-200 leading-tight">Tatuadora Sênior</span>
+                <span className="font-bold text-white text-xs lg:text-sm leading-tight">
+                  Marina Costa
+                </span>
+                <span className="text-[10px] lg:text-xs text-yellow-200 leading-tight">
+                  Tatuadora Sênior
+                </span>
               </div>
               <Avatar className="h-8 w-8 lg:h-10 lg:w-10 border-2 border-yellow-600">
                 <AvatarImage src="/placeholder.svg" alt="Marina Costa" />
@@ -162,7 +230,11 @@ const AppContent = () => {
             <div className="lg:hidden">
               <Dialog>
                 <DialogTrigger asChild>
-                  <Button size="icon" variant="ghost" className="text-sidebar-foreground">
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    className="text-sidebar-foreground"
+                  >
                     <Calendar className="h-5 w-5" />
                   </Button>
                 </DialogTrigger>
@@ -171,7 +243,9 @@ const AppContent = () => {
                     <DialogTitle>Ações Rápidas</DialogTitle>
                   </DialogHeader>
                   <div className="grid grid-cols-1 gap-4 py-4">
-                    <Button className="bg-yellow-600 text-black">Novo Agendamento</Button>
+                    <Button className="bg-yellow-600 text-black">
+                      Novo Agendamento
+                    </Button>
                     <Button variant="outline">Configurações</Button>
                   </div>
                 </DialogContent>
@@ -182,7 +256,10 @@ const AppContent = () => {
             <div className="hidden lg:flex items-center gap-2">
               <Dialog>
                 <DialogTrigger asChild>
-                  <Button size="lg" className="rounded-full bg-yellow-600 text-black font-semibold px-6">
+                  <Button
+                    size="lg"
+                    className="rounded-full bg-yellow-600 text-black font-semibold px-6"
+                  >
                     Recursos Extras
                   </Button>
                 </DialogTrigger>
@@ -195,7 +272,11 @@ const AppContent = () => {
               </Dialog>
               <Dialog>
                 <DialogTrigger asChild>
-                  <Button size="lg" variant="outline" className="rounded-full bg-black/60 text-white font-semibold px-6 border-none">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="rounded-full bg-black/60 text-white font-semibold px-6 border-none"
+                  >
                     Configurações
                   </Button>
                 </DialogTrigger>
@@ -210,7 +291,10 @@ const AppContent = () => {
           </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto overflow-x-hidden bg-background/50 backdrop-blur-sm" style={{ WebkitOverflowScrolling: 'touch' }}>
+        <main
+          className="ios-scroll flex-1 min-h-0 overflow-visible overflow-x-hidden bg-background/50 lg:overflow-y-auto lg:backdrop-blur-sm"
+          style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
+        >
           <Routes>
             <Route path="/" element={<Navigate to="/login" replace />} />
             <Route path="/dashboard" element={<Dashboard />} />

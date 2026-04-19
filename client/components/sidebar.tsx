@@ -45,12 +45,15 @@ export function SidebarContent({ onClose }: SidebarContentProps) {
     <div className="flex h-full w-full flex-col bg-sidebar">
       {/* Logo */}
       <div className="flex min-h-36 items-center justify-center px-0 py-6 relative">
-        <h1 className="text-3xl font-bold titulo-gradient text-center" style={{ fontFamily: 'Lobster, cursive', letterSpacing: '-0.5px' }}>
+        <h1
+          className="text-3xl font-bold titulo-gradient text-center"
+          style={{ fontFamily: "Lobster, cursive", letterSpacing: "-0.5px" }}
+        >
           Tattoo Artist
           <span className="block text-4xl">Agendor</span>
         </h1>
         {onClose && (
-          <button 
+          <button
             onClick={onClose}
             className="absolute top-4 right-4 text-sidebar-foreground lg:hidden"
           >
@@ -60,10 +63,12 @@ export function SidebarContent({ onClose }: SidebarContentProps) {
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 flex flex-col px-3 py-8 overflow-y-auto" style={{ WebkitOverflowScrolling: 'touch' }}>
+      <nav className="ios-scroll flex flex-1 flex-col overflow-y-auto px-3 py-8">
         <div className="flex flex-col flex-1 justify-between gap-2 mt-4 mb-4">
           {navigation.map((item) => {
-            const isActive = location.pathname === item.href || (item.href === "/dashboard" && location.pathname === "/");
+            const isActive =
+              location.pathname === item.href ||
+              (item.href === "/dashboard" && location.pathname === "/");
             return (
               <Link
                 key={item.name}
@@ -79,7 +84,9 @@ export function SidebarContent({ onClose }: SidebarContentProps) {
                 <item.icon
                   className={cn(
                     "mr-3 h-6 w-6 flex-shrink-0",
-                    isActive ? "text-primary-foreground" : "text-sidebar-foreground",
+                    isActive
+                      ? "text-primary-foreground"
+                      : "text-sidebar-foreground",
                   )}
                 />
                 {item.name}
@@ -102,9 +109,9 @@ export function SidebarContent({ onClose }: SidebarContentProps) {
 
       {/* Credit */}
       <div className="mt-auto p-4 border-t border-sidebar-border/50 text-center">
-        <a 
-          href="https://precodexsolutions.pt" 
-          target="_blank" 
+        <a
+          href="https://precodexsolutions.pt"
+          target="_blank"
           rel="noopener noreferrer"
           className="text-[10px] font-medium tracking-wider uppercase transition-all hover:opacity-80"
         >
@@ -118,9 +125,8 @@ export function SidebarContent({ onClose }: SidebarContentProps) {
 
 export function Sidebar() {
   return (
-    <div className="hidden lg:flex w-64 flex-col bg-sidebar border-r border-sidebar-border shadow-2xl" style={{ height: '100vh', height: '100dvh' as any }}>
+    <div className="hidden h-screen-safe w-64 flex-col border-r border-sidebar-border bg-sidebar shadow-2xl lg:flex">
       <SidebarContent />
     </div>
   );
 }
-

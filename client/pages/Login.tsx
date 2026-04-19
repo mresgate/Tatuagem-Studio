@@ -33,7 +33,7 @@ export default function Login() {
       // Armazenar estado de autenticação
       localStorage.setItem("isAuthenticated", "true");
       localStorage.setItem("userEmail", email);
-      
+
       // Redirecionar para o dashboard
       navigate("/dashboard");
     } else {
@@ -42,9 +42,9 @@ export default function Login() {
   };
 
   return (
-    <div className="bg-background flex items-center justify-center" style={{ minHeight: '100vh', minHeight: '100dvh' as any }}>
+    <div className="min-h-screen-safe bg-background flex flex-col lg:flex-row">
       {/* Left side - Image */}
-      <div className="hidden lg:flex lg:w-1/2 relative" style={{ minHeight: '100vh', minHeight: '100dvh' as any }}>
+      <div className="relative hidden lg:flex lg:min-h-screen-safe lg:w-1/2">
         <img
           src="/imagem%20login.png"
           alt="Arte de tatuagem"
@@ -53,7 +53,7 @@ export default function Login() {
       </div>
 
       {/* Right side - Login Form */}
-      <div className="w-full lg:w-1/2 flex flex-col items-center justify-center px-4 py-8 sm:px-8">
+      <div className="pb-safe pt-safe flex w-full flex-1 flex-col items-center justify-center px-4 py-8 sm:px-8 lg:w-1/2">
         <div className="w-full max-w-md space-y-6">
           {/* Header */}
           <div className="text-center space-y-2">
@@ -61,13 +61,14 @@ export default function Login() {
               <span
                 className="block text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight"
                 style={{
-                  fontFamily: 'Lobster, cursive',
-                  background: 'linear-gradient(90deg, #a86c3d 0%, #c79256 40%, #c0532d 70%, #1e3a48 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                  textShadow: '2px 2px 2px rgba(0,0,0,0.5)',
-                  textAlign: 'center',
+                  fontFamily: "Lobster, cursive",
+                  background:
+                    "linear-gradient(90deg, #a86c3d 0%, #c79256 40%, #c0532d 70%, #1e3a48 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                  textShadow: "2px 2px 2px rgba(0,0,0,0.5)",
+                  textAlign: "center",
                 }}
               >
                 TATTOO ARTIST
@@ -75,13 +76,14 @@ export default function Login() {
               <span
                 className="block text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mt-0"
                 style={{
-                  fontFamily: 'Lobster, cursive',
-                  background: 'linear-gradient(90deg, #a86c3d 0%, #c79256 40%, #c0532d 70%, #1e3a48 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                  textShadow: '2px 2px 2px rgba(0,0,0,0.5)',
-                  textAlign: 'center',
+                  fontFamily: "Lobster, cursive",
+                  background:
+                    "linear-gradient(90deg, #a86c3d 0%, #c79256 40%, #c0532d 70%, #1e3a48 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                  textShadow: "2px 2px 2px rgba(0,0,0,0.5)",
+                  textAlign: "center",
                 }}
               >
                 AGENDOR
@@ -98,7 +100,10 @@ export default function Login() {
           {/* Login Form */}
           <form
             className="space-y-4"
-            onSubmit={(e) => { e.preventDefault(); handleLogin(); }}
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleLogin();
+            }}
             noValidate
           >
             <div className="space-y-2">
@@ -230,9 +235,9 @@ export default function Login() {
 
         {/* Credit Link */}
         <div className="w-full text-center mt-6 pb-4">
-          <a 
-            href="https://precodexsolutions.pt" 
-            target="_blank" 
+          <a
+            href="https://precodexsolutions.pt"
+            target="_blank"
             rel="noopener noreferrer"
             className="text-[11px] font-medium tracking-[0.2em] uppercase transition-all hover:opacity-80 opacity-60"
           >
