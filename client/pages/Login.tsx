@@ -15,13 +15,30 @@ import {
 } from "@/components/ui/dialog";
 
 export default function Login() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
   const navigate = useNavigate();
 
   const handleLogin = () => {
-    // Aqui você pode adicionar validação do formulário se necessário
-    // Por enquanto, vamos redirecionar diretamente
-    navigate("/");
+    // Validação básica
+    if (!email || !password) {
+      alert("Por favor, preencha todos os campos");
+      return;
+    }
+
+    // Autenticação simples (hardcoded para demonstração)
+    // Em produção, isso deveria chamar uma API
+    if (email === "admin@tattoo.com" && password === "admin123") {
+      // Armazenar estado de autenticação
+      localStorage.setItem("isAuthenticated", "true");
+      localStorage.setItem("userEmail", email);
+      
+      // Redirecionar para o dashboard
+      navigate("/dashboard");
+    } else {
+      alert("Email ou senha incorretos");
+    }
   };
 
   return (
@@ -85,6 +102,8 @@ export default function Login() {
                 id="email"
                 type="email"
                 placeholder="seu@email.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 className="bg-input border-border text-foreground placeholder:text-muted-foreground"
               />
             </div>
@@ -97,6 +116,8 @@ export default function Login() {
                 id="password"
                 type="password"
                 placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 className="bg-input border-border text-foreground placeholder:text-muted-foreground"
               />
             </div>
@@ -195,6 +216,19 @@ export default function Login() {
               Voltar para a página inicial
             </Link>
           </div>
+        </div>
+
+        {/* Credit Link */}
+        <div className="absolute bottom-6 w-full text-center lg:w-1/2 lg:right-0">
+          <a 
+            href="https://precodexsolutions.pt" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="text-[11px] font-medium tracking-[0.2em] uppercase transition-all hover:opacity-80 opacity-60"
+          >
+            <span className="text-muted-foreground">Desenvolvido por </span>
+            <span className="precodex-gradient font-bold">Precodex</span>
+          </a>
         </div>
       </div>
     </div>

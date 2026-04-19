@@ -1,11 +1,12 @@
 import "./global.css";
+import "./landing.css";
 
 import { Toaster } from "@/components/ui/toaster";
 import { createRoot } from "react-dom/client";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { Sidebar } from "@/components/sidebar";
 import Dashboard from "@/pages/Dashboard";
 import Login from "@/pages/Login";
@@ -21,7 +22,12 @@ import Notes from "@/pages/Notes";
 import Stock from "@/pages/Stock";
 import Payments from "@/pages/Payments";
 import Statistics from "@/pages/Statistics";
+import LegalCenter from "@/pages/LegalCenter";
+import CookiePolicy from "@/pages/CookiePolicy";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
+import TermsOfUse from "@/pages/TermsOfUse";
 import NotFound from "./pages/NotFound";
+import CookieBanner from "@/components/CookieBanner";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -47,6 +53,10 @@ const AppContent = () => {
     return (
       <Routes>
         <Route path="/login" element={<Login />} />
+        <Route path="/legal" element={<LegalCenter />} />
+        <Route path="/cookie-policy" element={<CookiePolicy />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/terms-of-use" element={<TermsOfUse />} />
         <Route path="*" element={<Login />} />
       </Routes>
     );
@@ -146,7 +156,7 @@ const AppContent = () => {
         </div>
         <main className="flex-1 overflow-auto">
           <Routes>
-            <Route path="/" element={<Dashboard />} />
+            <Route path="/" element={<Navigate to="/login" replace />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/tattooers-panel" element={<TattooersPanel />} />
             <Route path="/home" element={<HomePage />} />
@@ -164,11 +174,24 @@ const AppContent = () => {
             <Route path="/estoque" element={<Stock />} />
             <Route path="/pagamentos" element={<Payments />} />
             <Route path="/estatisticas" element={<Statistics />} />
+            <Route path="/legal" element={<LegalCenter />} />
+            <Route path="/cookie-policy" element={<CookiePolicy />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/terms-of-use" element={<TermsOfUse />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
       </div>
     </div>
+  );
+};
+
+const AppContentWithBanner = () => {
+  return (
+    <>
+      <AppContent />
+      <CookieBanner />
+    </>
   );
 };
 
@@ -178,7 +201,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <AppContent />
+        <AppContentWithBanner />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

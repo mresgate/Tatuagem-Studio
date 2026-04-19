@@ -10,6 +10,7 @@ import {
   Package,
   CreditCard,
   BarChart3,
+  Shield,
   LogOut,
 } from "lucide-react";
 
@@ -22,7 +23,8 @@ const navigation = [
   { name: "Notas", href: "/notas", icon: StickyNote },
   { name: "Estoque", href: "/estoque", icon: Package },
   { name: "Pagamentos", href: "/pagamentos", icon: CreditCard },
-  { name: "Estat��sticas", href: "/estatisticas", icon: BarChart3 },
+  { name: "Estatísticas", href: "/estatisticas", icon: BarChart3 },
+  { name: "Centro Legal", href: "/legal", icon: Shield },
 ];
 
 export function Sidebar() {
@@ -83,6 +85,19 @@ export function Sidebar() {
           <LogOut className="mr-3 h-5 w-5 flex-shrink-0" />
           Sair
         </button>
+      </div>
+
+      {/* Credit */}
+      <div className="mt-auto p-4 border-t border-sidebar-border/50 text-center">
+        <a 
+          href="https://precodexsolutions.pt" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="text-[10px] font-medium tracking-wider uppercase transition-all hover:opacity-80"
+        >
+          <span className="text-white/40">Desenvolvido por </span>
+          <span className="precodex-gradient font-bold">Precodex</span>
+        </a>
       </div>
     </div>
   );

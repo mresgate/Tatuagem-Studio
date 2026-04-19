@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --precodex-blue: #0ea5e9;
+    --precodex-blue-dark: #0284c7;
+    --precodex-blue-light: #38bdf8;
+  }
+}
+
+.precodex-gradient {
+  background: linear-gradient(135deg, var(--precodex-blue-dark) 0%, var(--precodex-blue) 50%, var(--precodex-blue-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+.precodex-bg-gradient {
+  background: linear-gradient(135deg, var(--precodex-blue-dark) 0%, var(--precodex-blue) 50%, var(--precodex-blue-light) 100%);
+}
+
+.precodex-gradient-horizontal {
+  background: linear-gradient(90deg, var(--precodex-blue-dark) 0%, var(--precodex-blue) 50%, var(--precodex-blue-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
