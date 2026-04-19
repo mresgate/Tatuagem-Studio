@@ -1,6 +1,16 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
+import {
+  getSocialDemoProfile,
+  getSavedCredentials,
+  normalizeEmail,
+  resolveLoginCredentials,
+  saveCredentials,
+  signInUser,
+  type DemoSocialProvider,
+} from "@/lib/demo-auth";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import {
@@ -18,27 +28,138 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
+  const [isForgotPasswordOpen, setIsForgotPasswordOpen] = useState(false);
+  const [resetEmail, setResetEmail] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmNewPassword, setConfirmNewPassword] = useState("");
   const navigate = useNavigate();
+  const { toast } = useToast();
+
+  const resetRecoveryForm = (nextEmail = "") => {
+    setResetEmail(nextEmail);
+    setNewPassword("");
+    setConfirmNewPassword("");
+  };
+
+  const handleForgotPasswordChange = (open: boolean) => {
+    setIsForgotPasswordOpen(open);
+
+    if (open) {
+      const savedCredentials = getSavedCredentials();
+      resetRecoveryForm(email.trim() || savedCredentials.email);
+      return;
+    }
+
+    resetRecoveryForm();
+  };
 
   const handleLogin = () => {
     // Validação básica
     if (!email || !password) {
-      alert("Por favor, preencha todos os campos");
+      toast({
+        title: "Preencha os campos",
+        description: "Introduza o email e a senha para entrar.",
+        variant: "destructive",
+      });
       return;
     }
 
     // Autenticação simples (hardcoded para demonstração)
     // Em produção, isso deveria chamar uma API
-    if (email === "admin@tattoo.com" && password === "admin123") {
+    const matchedCredentials = resolveLoginCredentials(email, password);
+
+    if (matchedCredentials) {
       // Armazenar estado de autenticação
-      localStorage.setItem("isAuthenticated", "true");
-      localStorage.setItem("userEmail", email);
+      signInUser(matchedCredentials.email, {
+        name: matchedCredentials.name,
+        provider: "password",
+      });
+      setEmail(matchedCredentials.email);
 
       // Redirecionar para o dashboard
       navigate("/dashboard");
     } else {
-      alert("Email ou senha incorretos");
+      toast({
+        title: "Nao foi possivel entrar",
+        description:
+          "Verifique o email e a senha. Na conta demo pode usar admin@tattoo.com e admin123.",
+        variant: "destructive",
+      });
     }
+  };
+
+  const handlePasswordReset = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const savedCredentials = getSavedCredentials();
+    const normalizedResetEmail = normalizeEmail(resetEmail);
+
+    if (!normalizedResetEmail) {
+      toast({
+        title: "Preencha o email",
+        description: "Indique o email da conta para redefinir a senha.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (normalizedResetEmail !== normalizeEmail(savedCredentials.email)) {
+      toast({
+        title: "Email não encontrado",
+        description: "Use o email associado à conta de acesso da aplicação.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (newPassword.length < 6) {
+      toast({
+        title: "Senha demasiado curta",
+        description: "A nova senha deve ter pelo menos 6 caracteres.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (newPassword !== confirmNewPassword) {
+      toast({
+        title: "As senhas não coincidem",
+        description: "Confirme a nova senha com o mesmo valor nos dois campos.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    saveCredentials({
+      ...savedCredentials,
+      password: newPassword,
+    });
+    setEmail(savedCredentials.email);
+    setPassword("");
+    handleForgotPasswordChange(false);
+
+    toast({
+      title: "Senha atualizada",
+      description: "Já pode entrar com a nova senha.",
+    });
+  };
+
+  const handleSocialLogin = (provider: DemoSocialProvider) => {
+    const socialProfile = getSocialDemoProfile(provider);
+    const providerLabel = provider === "google" ? "Google" : "Facebook";
+
+    signInUser(socialProfile.email, {
+      name: socialProfile.name,
+      provider,
+    });
+
+    toast({
+      title: `SessÃ£o iniciada com ${providerLabel}`,
+      description:
+        "Este acesso social estÃ¡ ativo em modo demonstraÃ§Ã£o local nesta aplicaÃ§Ã£o.",
+    });
+
+    navigate("/dashboard");
   };
 
   return (
@@ -115,6 +236,9 @@ export default function Login() {
                 type="email"
                 inputMode="email"
                 autoComplete="username email"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 placeholder="seu@email.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -130,6 +254,9 @@ export default function Login() {
                 id="password"
                 type="password"
                 autoComplete="current-password"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -153,9 +280,79 @@ export default function Login() {
                   Lembrar-me
                 </Label>
               </div>
-              <Button variant="link" className="text-primary p-0 h-auto">
-                Esqueceu a senha?
-              </Button>
+              <Dialog
+                open={isForgotPasswordOpen}
+                onOpenChange={handleForgotPasswordChange}
+              >
+                <DialogTrigger asChild>
+                  <Button
+                    type="button"
+                    variant="link"
+                    className="text-primary p-0 h-auto"
+                  >
+                    Esqueceu a senha?
+                  </Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>Recuperar acesso</DialogTitle>
+                    <DialogDescription>
+                      Defina uma nova senha para voltar a entrar na conta de
+                      demonstração.
+                    </DialogDescription>
+                  </DialogHeader>
+
+                  <form className="space-y-4" onSubmit={handlePasswordReset}>
+                    <div className="space-y-2">
+                      <Label htmlFor="reset-email">Email da conta</Label>
+                      <Input
+                        id="reset-email"
+                        type="email"
+                        inputMode="email"
+                        autoComplete="email"
+                        value={resetEmail}
+                        onChange={(e) => setResetEmail(e.target.value)}
+                        placeholder="admin@tattoo.com"
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="new-password">Nova senha</Label>
+                      <Input
+                        id="new-password"
+                        type="password"
+                        autoComplete="new-password"
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                        placeholder="Mínimo de 6 caracteres"
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="confirm-new-password">
+                        Confirmar nova senha
+                      </Label>
+                      <Input
+                        id="confirm-new-password"
+                        type="password"
+                        autoComplete="new-password"
+                        value={confirmNewPassword}
+                        onChange={(e) => setConfirmNewPassword(e.target.value)}
+                        placeholder="Repita a nova senha"
+                      />
+                    </div>
+
+                    <DialogFooter>
+                      <DialogClose asChild>
+                        <Button type="button" variant="outline">
+                          Cancelar
+                        </Button>
+                      </DialogClose>
+                      <Button type="submit">Atualizar senha</Button>
+                    </DialogFooter>
+                  </form>
+                </DialogContent>
+              </Dialog>
             </div>
 
             <Button
@@ -181,8 +378,10 @@ export default function Login() {
           {/* Social Login */}
           <div className="grid grid-cols-2 gap-4">
             <Button
+              type="button"
               variant="outline"
               className="border-border text-foreground hover:bg-muted"
+              onClick={() => handleSocialLogin("google")}
             >
               <svg className="mr-2 h-4 w-4" viewBox="0 0 24 24">
                 <path
@@ -205,8 +404,10 @@ export default function Login() {
               Google
             </Button>
             <Button
+              type="button"
               variant="outline"
               className="border-border text-foreground hover:bg-muted"
+              onClick={() => handleSocialLogin("facebook")}
             >
               <svg
                 className="mr-2 h-4 w-4"

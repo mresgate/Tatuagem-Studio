@@ -19,6 +19,7 @@ import { Menu, Calendar } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import Dashboard from "@/pages/Dashboard";
 import Login from "@/pages/Login";
+import Signup from "@/pages/Signup";
 import TattooersPanel from "@/pages/TattooersPanel";
 import HomePage from "@/pages/HomePage";
 import TattooGallery from "@/pages/TattooGallery";
@@ -56,7 +57,8 @@ const queryClient = new QueryClient();
 
 const AppContent = () => {
   const location = useLocation();
-  const isLoginPage = location.pathname === "/login";
+  const isAuthPage =
+    location.pathname === "/login" || location.pathname === "/signup";
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -92,15 +94,16 @@ const AppContent = () => {
     };
   }, []);
 
-  if (isLoginPage) {
+  if (isAuthPage) {
     return (
       <Routes>
         <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
         <Route path="/legal" element={<LegalCenter />} />
         <Route path="/cookie-policy" element={<CookiePolicy />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-use" element={<TermsOfUse />} />
-        <Route path="*" element={<Login />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     );
   }
