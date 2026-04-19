@@ -42,9 +42,9 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen h-screen bg-background flex items-center justify-center overflow-hidden">
+    <div className="min-h-screen bg-background flex items-center justify-center">
       {/* Left side - Image */}
-      <div className="hidden lg:flex lg:w-1/2 relative h-full">
+      <div className="hidden lg:flex lg:w-1/2 relative" style={{ minHeight: '100vh' }}>
         <img
           src="/imagem%20login.png"
           alt="Arte de tatuagem"
@@ -53,13 +53,13 @@ export default function Login() {
       </div>
 
       {/* Right side - Login Form */}
-      <div className="w-full lg:w-1/2 h-full flex flex-col items-center justify-center p-8 overflow-y-auto">
-        <div className="w-full max-w-md space-y-6 my-auto">
+      <div className="w-full lg:w-1/2 flex flex-col items-center justify-center px-4 py-8 sm:px-8">
+        <div className="w-full max-w-md space-y-6">
           {/* Header */}
           <div className="text-center space-y-2">
             <div className="text-center mb-6 flex flex-col items-center">
               <span
-                className="block text-4xl lg:text-5xl font-bold leading-tight"
+                className="block text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight"
                 style={{
                   fontFamily: 'Lobster, cursive',
                   background: 'linear-gradient(90deg, #a86c3d 0%, #c79256 40%, #c0532d 70%, #1e3a48 100%)',
@@ -73,7 +73,7 @@ export default function Login() {
                 TATTOO ARTIST
               </span>
               <span
-                className="block text-5xl lg:text-6xl font-bold leading-tight mt-0"
+                className="block text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mt-0"
                 style={{
                   fontFamily: 'Lobster, cursive',
                   background: 'linear-gradient(90deg, #a86c3d 0%, #c79256 40%, #c0532d 70%, #1e3a48 100%)',
@@ -149,6 +149,7 @@ export default function Login() {
             <Button
               onClick={handleLogin}
               className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
+              type="button"
             >
               Entrar
             </Button>
@@ -222,7 +223,7 @@ export default function Login() {
         </div>
 
         {/* Credit Link */}
-        <div className="w-full text-center mt-8 pb-4">
+        <div className="w-full text-center mt-6 pb-4">
           <a 
             href="https://precodexsolutions.pt" 
             target="_blank" 
