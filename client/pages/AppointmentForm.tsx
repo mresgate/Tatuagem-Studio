@@ -152,18 +152,18 @@ export default function AppointmentForm() {
   };
 
   return (
-    <div className="flex flex-1 flex-col space-y-6 p-6">
+    <div className="flex flex-1 flex-col space-y-4 p-4 lg:p-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-foreground" style={{ fontFamily: 'Lobster, cursive' }}>
-            Agendar Sessão de Tatuagem
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
+          <h1 className="text-xl lg:text-2xl font-bold text-foreground truncate" style={{ fontFamily: 'Lobster, cursive' }}>
+            Agendar Sessão
           </h1>
-          <p className="text-muted-foreground">
-            Preencha os dados para agendar sua sessão
+          <p className="text-sm text-muted-foreground">
+            Preencha os dados para agendar
           </p>
         </div>
-        <Badge variant="outline" className="px-3 py-1">
+        <Badge variant="outline" className="px-3 py-1 shrink-0">
           Etapa {formStep} de 4
         </Badge>
       </div>

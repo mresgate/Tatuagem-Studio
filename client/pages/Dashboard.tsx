@@ -18,6 +18,7 @@ import { Label } from "@/components/ui/label";
 import { useState, useEffect } from "react";
 import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from "@/components/ui/select";
 import { useNavigate } from "react-router-dom";
+import { cn } from "@/lib/utils";
 
 const weekDays = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 const currentWeek = [
@@ -251,16 +252,16 @@ export default function Dashboard() {
   }, []);
 
   const today = new Date();
-  const agendamentosHoje = agendamentos.filter(a => {
-    if (!a.selectedDate) return false;
+  const agendamentosHoje = (agendamentos || []).filter(a => {
+    if (!a || !a.selectedDate) return false;
     const data = new Date(a.selectedDate);
     return data.getFullYear() === today.getFullYear() &&
       data.getMonth() === today.getMonth() &&
       data.getDate() === today.getDate();
   });
-  const agendamentosFuturos = agendamentos
+  const agendamentosFuturos = (agendamentos || [])
     .filter(a => {
-      if (!a.selectedDate) return false;
+      if (!a || !a.selectedDate) return false;
       const data = new Date(a.selectedDate);
       // Considera hoje e datas futuras
       return data >= new Date(today.getFullYear(), today.getMonth(), today.getDate());
@@ -281,10 +282,10 @@ export default function Dashboard() {
     .sort((a, b) => new Date(a.selectedDate).getTime() - new Date(b.selectedDate).getTime())[0];
 
   return (
-    <div className="flex flex-1 flex-col space-y-6 p-6">
+    <div className="flex flex-1 flex-col space-y-4 p-4 lg:p-6">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-foreground">
+        <h1 className="text-xl lg:text-2xl font-bold text-foreground">
           Painel de Controle
         </h1>
       </div>
@@ -294,14 +295,14 @@ export default function Dashboard() {
         {/* Left Section - Calendar */}
         <div className="lg:col-span-2 space-y-6">
           {/* Calendar Header */}
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 className="text-lg font-semibold text-foreground">Agenda</h2>
-              <p className="text-sm text-muted-foreground">
+              <h2 className="text-base lg:text-lg font-semibold text-foreground">Agenda</h2>
+              <p className="text-xs text-muted-foreground">
                 {weekStart.getDate()} - {weekEnd.getDate()} {weekEnd.toLocaleDateString('pt-BR', { month: 'long' })}, {weekEnd.getFullYear()}
               </p>
             </div>
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center gap-1">
               <Button
                 variant={view === "dia" ? "default" : "outline"}
                 size="sm"
@@ -327,20 +328,20 @@ export default function Dashboard() {
           </div>
 
           {/* Calendar Grid */}
-          <Card className="bg-card border-border">
-            <CardContent className="p-6">
+          <Card className="bg-card border-border overflow-hidden">
+            <CardContent className="p-4 lg:p-6">
               {view === "dia" && (
                 <div className="grid grid-cols-1 gap-4 justify-center">
-                  <div className="text-center text-lg font-semibold mb-2">Marcações de hoje</div>
+                  <div className="text-center text-lg font-semibold mb-2 text-foreground">Marcações de hoje</div>
                   {agendamentosHoje.length === 0 ? (
-                    <p className="text-muted-foreground">Sem marcações para hoje.</p>
+                    <p className="text-muted-foreground text-center">Sem marcações para hoje.</p>
                   ) : (
                     agendamentosHoje.map((a, i) => (
-                      <div key={i} className="space-y-2">
+                      <div key={i} className="flex items-center justify-between p-3 bg-muted/30 rounded-lg">
                         <div className="text-lg font-semibold text-foreground">
                           {a.selectedTime}
                         </div>
-                        <div className="text-xs bg-primary text-primary-foreground px-2 py-1 rounded inline-block">
+                        <div className="text-xs lg:text-sm bg-primary text-primary-foreground px-3 py-1 rounded-full font-medium">
                           {a.firstName} {a.lastName}
                         </div>
                       </div>
@@ -349,75 +350,76 @@ export default function Dashboard() {
                 </div>
               )}
               {view === "semana" && (
-                <div className="grid grid-cols-7 gap-4">
-                  {weekDays.map((day, index) => {
-                    const dateObj = weekDaysDates[index];
-                    const agds = agendamentos.filter(a => {
-                      if (!a.selectedDate) return false;
-                      const data = new Date(a.selectedDate);
-                      return data.getFullYear() === dateObj.getFullYear() &&
-                        data.getMonth() === dateObj.getMonth() &&
-                        data.getDate() === dateObj.getDate();
-                    });
-                    return (
-                      <div key={day} className="text-center">
-                        <div className="text-sm font-medium text-muted-foreground mb-2">
-                          {day}
+                <div className="overflow-x-auto pb-4">
+                  <div className="grid grid-cols-7 gap-2 lg:gap-4 min-w-[700px] lg:min-w-0">
+                    {weekDays.map((day, index) => {
+                      const dateObj = weekDaysDates[index];
+                      const agds = (agendamentos || []).filter(a => {
+                        if (!a || !a.selectedDate) return false;
+                        const data = new Date(a.selectedDate);
+                        return data.getFullYear() === dateObj.getFullYear() &&
+                          data.getMonth() === dateObj.getMonth() &&
+                          data.getDate() === dateObj.getDate();
+                      });
+                      const isToday = new Date().toDateString() === dateObj.toDateString();
+                      return (
+                        <div key={day} className={cn(
+                          "text-center p-2 rounded-lg transition-colors",
+                          isToday ? "bg-primary/10 ring-1 ring-primary/30" : ""
+                        )}>
+                          <div className="text-xs font-medium text-muted-foreground mb-1">
+                            {day}
+                          </div>
+                          <div className={cn(
+                            "text-lg font-bold mb-2",
+                            isToday ? "text-primary" : "text-foreground"
+                          )}>
+                            {dateObj.getDate()}
+                          </div>
+                          <div className="space-y-1">
+                            {agds.length === 0 ? (
+                              <div className="text-[10px] text-muted-foreground opacity-50">—</div>
+                            ) : (
+                              agds.map((a, i) => (
+                                <div
+                                  key={i}
+                                  className="text-[10px] bg-yellow-500 text-black px-1 py-0.5 rounded font-bold truncate"
+                                  title={`${a.selectedTime} - ${a.firstName}`}
+                                >
+                                  {a.selectedTime}
+                                </div>
+                              ))
+                            )}
+                          </div>
                         </div>
-                        <div className="text-lg font-semibold text-foreground mb-2">
-                          {dateObj.getDate()}
-                        </div>
-                        <div className="space-y-2">
-                          {agds.length === 0 ? (
-                            <div className="text-xs text-muted-foreground">—</div>
-                          ) : (
-                            agds.map((a, i) => (
-                              <div
-                                key={i}
-                                className="text-xs bg-yellow-500 text-black px-4 py-1 rounded font-semibold"
-                              >
-                                {a.selectedTime}
-                              </div>
-                            ))
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })}
+                      );
+                    })}
+                  </div>
                 </div>
               )}
               {view === "mes" && (
-                <div>
-                  <div className="text-center text-lg font-semibold mb-2">Marcações do mês</div>
-                  <div className="grid grid-cols-5 gap-4">
+                <div className="overflow-x-auto pb-4">
+                  <div className="text-center text-lg font-semibold mb-4 text-foreground">Marcações do mês</div>
+                  <div className="grid grid-cols-5 gap-2 lg:gap-4 min-w-[600px] lg:min-w-0">
                     {monthDays.map((dateObj, i) => {
-                      const agds = agendamentos.filter(a => {
-                        if (!a.selectedDate) return false;
+                      const agds = (agendamentos || []).filter(a => {
+                        if (!a || !a.selectedDate) return false;
                         const data = new Date(a.selectedDate);
                         return data.getFullYear() === dateObj.getFullYear() &&
                           data.getMonth() === dateObj.getMonth() &&
                           data.getDate() === dateObj.getDate();
                       });
                       return (
-                        <div key={i} className="text-center">
-                          <div className="text-sm font-medium text-muted-foreground mb-2">
+                        <div key={i} className="text-center p-2 border border-border/50 rounded hover:bg-muted/30 transition-colors">
+                          <div className="text-[10px] font-medium text-muted-foreground mb-1">
                             {String(dateObj.getDate()).padStart(2, '0')}
                           </div>
-                          <div className="text-lg font-semibold text-foreground">
+                          <div className="text-base font-semibold text-foreground mb-1">
                             {dateObj.getDate()}
                           </div>
-                          <div className="space-y-2">
-                            {agds.length === 0 ? (
-                              <div className="text-xs text-muted-foreground">—</div>
-                            ) : (
-                              agds.map((a, j) => (
-                                <div
-                                  key={j}
-                                  className="text-xs bg-yellow-500 text-black px-4 py-1 rounded font-semibold"
-                                >
-                                  {a.selectedTime}
-                                </div>
-                              ))
+                          <div className="flex flex-wrap gap-1 justify-center">
+                            {agds.length > 0 && (
+                              <div className="h-1.5 w-1.5 rounded-full bg-primary" />
                             )}
                           </div>
                         </div>
@@ -473,31 +475,36 @@ export default function Dashboard() {
                   </DialogHeader>
                   <div className="space-y-4 max-h-[60vh] overflow-y-auto">
                     {recentClients.map((client, index) => (
-                      <div key={index} className="grid grid-cols-5 gap-4 text-sm items-center border-b pb-2">
+                      <div key={index} className="flex flex-col sm:grid sm:grid-cols-5 gap-4 text-sm items-start sm:items-center border-b pb-4 sm:pb-2">
                         <div className="flex items-center space-x-2">
                           <Avatar className="h-8 w-8">
                             <AvatarFallback>
                               {client.name.split(" ").map((n) => n[0]).join("")}
                             </AvatarFallback>
                           </Avatar>
-                          <span className="text-foreground">{client.name}</span>
+                          <span className="text-foreground font-medium">{client.name}</span>
                         </div>
-                        <span className="text-muted-foreground">{client.email}</span>
-                        <span className="text-muted-foreground">{client.lastSession}</span>
-                        <span className="text-muted-foreground">{client.nextSession}</span>
+                        <span className="text-muted-foreground truncate w-full sm:w-auto">{client.email}</span>
+                        <div className="flex sm:block gap-2">
+                          <span className="text-xs text-muted-foreground sm:text-sm">Última: {client.lastSession}</span>
+                        </div>
+                        <div className="flex sm:block gap-2">
+                          <span className="text-xs text-muted-foreground sm:text-sm">Próxima: {client.nextSession}</span>
+                        </div>
                         <Select
                           value={clientStatuses[index]}
                           onValueChange={val => {
                             setClientStatuses(statuses => statuses.map((s, i) => i === index ? val : s));
                           }}
                         >
-                          <SelectTrigger className={
+                          <SelectTrigger className={cn(
+                            "w-full sm:w-auto h-8",
                             clientStatuses[index] === "Ativo"
-                              ? "bg-yellow-500 text-black font-semibold rounded px-4 py-1"
+                              ? "bg-yellow-500 text-black font-semibold"
                               : clientStatuses[index] === "Pendente"
-                              ? "bg-muted text-white font-semibold rounded px-4 py-1"
-                              : "bg-red-500 text-white font-semibold rounded px-4 py-1"
-                          }>
+                              ? "bg-muted text-white font-semibold"
+                              : "bg-red-500 text-white font-semibold"
+                          )}>
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -518,31 +525,32 @@ export default function Dashboard() {
             <CardContent>
               <div className="space-y-4">
                 {recentClients.map((client, index) => (
-                  <div key={index} className="grid grid-cols-5 gap-4 text-sm items-center">
+                  <div key={index} className="flex flex-col sm:grid sm:grid-cols-5 gap-4 text-sm items-start sm:items-center border-b sm:border-none pb-4 sm:pb-0">
                     <div className="flex items-center space-x-2">
                       <Avatar className="h-8 w-8">
                         <AvatarFallback>
                           {client.name.split(" ").map((n) => n[0]).join("")}
                         </AvatarFallback>
                       </Avatar>
-                      <span className="text-foreground">{client.name}</span>
+                      <span className="text-foreground font-medium">{client.name}</span>
                     </div>
-                    <span className="text-muted-foreground">{client.email}</span>
-                    <span className="text-muted-foreground">{client.lastSession}</span>
-                    <span className="text-muted-foreground">{client.nextSession}</span>
+                    <span className="text-muted-foreground truncate w-full sm:w-auto hidden md:block">{client.email}</span>
+                    <span className="text-muted-foreground hidden lg:block">{client.lastSession}</span>
+                    <span className="text-muted-foreground hidden lg:block">{client.nextSession}</span>
                     <Select
                       value={clientStatuses[index]}
                       onValueChange={val => {
                         setClientStatuses(statuses => statuses.map((s, i) => i === index ? val : s));
                       }}
                     >
-                      <SelectTrigger className={
+                      <SelectTrigger className={cn(
+                        "w-full sm:w-auto h-8",
                         clientStatuses[index] === "Ativo"
-                          ? "bg-yellow-500 text-black font-semibold rounded px-4 py-1"
+                          ? "bg-yellow-500 text-black font-semibold"
                           : clientStatuses[index] === "Pendente"
-                          ? "bg-muted text-white font-semibold rounded px-4 py-1"
-                          : "bg-red-500 text-white font-semibold rounded px-4 py-1"
-                      }>
+                          ? "bg-muted text-white font-semibold"
+                          : "bg-red-500 text-white font-semibold"
+                      )}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -728,10 +736,10 @@ export default function Dashboard() {
 
           {/* Stock */}
           <Card className="bg-card border-border">
-            <CardHeader className="flex flex-row items-center justify-between">
+            <CardHeader className="flex flex-wrap flex-row items-center justify-between gap-2">
               <CardTitle className="text-foreground">Estoque</CardTitle>
               <Button variant="outline" size="sm" onClick={() => navigate('/estoque')}>
-                Gerenciar Estoque
+                Gerenciar
               </Button>
             </CardHeader>
             <CardContent className="space-y-4">

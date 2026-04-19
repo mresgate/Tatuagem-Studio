@@ -12,10 +12,11 @@ import {
   BarChart3,
   Shield,
   LogOut,
+  X,
 } from "lucide-react";
 
 const navigation = [
-  { name: "Dashboard", href: "/", icon: LayoutDashboard },
+  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Agendamentos", href: "/agendamentos", icon: Calendar },
   { name: "Clientes", href: "/clientes", icon: Users },
   { name: "Galeria", href: "/galeria", icon: Image },
@@ -27,53 +28,64 @@ const navigation = [
   { name: "Centro Legal", href: "/legal", icon: Shield },
 ];
 
-export function Sidebar() {
+interface SidebarContentProps {
+  onClose?: () => void;
+}
+
+export function SidebarContent({ onClose }: SidebarContentProps) {
   const location = useLocation();
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    // Aqui você pode adicionar lógica de logout (limpar tokens, etc.)
     navigate("/login");
+    if (onClose) onClose();
   };
 
   return (
-    <div className="flex h-screen w-64 flex-col bg-sidebar">
+    <div className="flex h-full w-full flex-col bg-sidebar">
       {/* Logo */}
-      <div className="flex min-h-36 items-center justify-center px-0 py-6">
+      <div className="flex min-h-36 items-center justify-center px-0 py-6 relative">
         <h1 className="text-3xl font-bold titulo-gradient text-center" style={{ fontFamily: 'Lobster, cursive', letterSpacing: '-0.5px' }}>
           Tattoo Artist
           <span className="block text-4xl">Agendor</span>
         </h1>
+        {onClose && (
+          <button 
+            onClick={onClose}
+            className="absolute top-4 right-4 text-sidebar-foreground lg:hidden"
+          >
+            <X className="h-6 w-6" />
+          </button>
+        )}
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 flex flex-col px-3 py-8">
-        <div className="flex flex-col flex-1 justify-between h-full">
-          <div className="flex flex-col flex-1 justify-between gap-10 mt-12 mb-8">
-            {navigation.map((item) => {
-              const isActive = location.pathname === item.href;
-              return (
-                <Link
-                  key={item.name}
-                  to={item.href}
+      <nav className="flex-1 flex flex-col px-3 py-8 overflow-y-auto">
+        <div className="flex flex-col flex-1 justify-between gap-2 mt-4 mb-4">
+          {navigation.map((item) => {
+            const isActive = location.pathname === item.href || (item.href === "/dashboard" && location.pathname === "/");
+            return (
+              <Link
+                key={item.name}
+                to={item.href}
+                onClick={onClose}
+                className={cn(
+                  "group flex items-center rounded-lg px-3 py-2 text-base font-medium transition-colors",
+                  isActive
+                    ? "bg-primary text-primary-foreground shadow-lg"
+                    : "text-sidebar-foreground hover:bg-primary/20 hover:text-primary transition-all",
+                )}
+              >
+                <item.icon
                   className={cn(
-                    "group flex items-center rounded-lg px-3 py-2 text-base font-medium transition-colors",
-                    isActive
-                      ? "bg-primary text-primary-foreground shadow-lg"
-                      : "text-sidebar-foreground hover:bg-primary hover:text-primary-foreground hover:shadow-lg",
+                    "mr-3 h-6 w-6 flex-shrink-0",
+                    isActive ? "text-primary-foreground" : "text-sidebar-foreground",
                   )}
-                >
-                  <item.icon
-                    className={cn(
-                      "mr-3 h-6 w-6 flex-shrink-0",
-                      isActive ? "text-primary-foreground" : "text-sidebar-foreground",
-                    )}
-                  />
-                  {item.name}
-                </Link>
-              );
-            })}
-          </div>
+                />
+                {item.name}
+              </Link>
+            );
+          })}
         </div>
       </nav>
 
@@ -103,3 +115,12 @@ export function Sidebar() {
     </div>
   );
 }
+
+export function Sidebar() {
+  return (
+    <div className="hidden lg:flex h-screen w-64 flex-col bg-sidebar border-r border-sidebar-border shadow-2xl">
+      <SidebarContent />
+    </div>
+  );
+}
+

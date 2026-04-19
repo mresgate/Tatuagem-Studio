@@ -7,7 +7,14 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
-import { Sidebar } from "@/components/sidebar";
+import { useState } from "react";
+import { Sidebar, SidebarContent } from "@/components/sidebar";
+import { Menu, Calendar } from "lucide-react";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import Dashboard from "@/pages/Dashboard";
 import Login from "@/pages/Login";
 import TattooersPanel from "@/pages/TattooersPanel";
@@ -48,6 +55,7 @@ const queryClient = new QueryClient();
 const AppContent = () => {
   const location = useLocation();
   const isLoginPage = location.pathname === "/login";
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   if (isLoginPage) {
     return (
@@ -63,17 +71,43 @@ const AppContent = () => {
   }
 
   return (
-    <div className="flex h-screen bg-background">
-      <Sidebar />
-      <div className="flex-1 flex flex-col">
-        <div className="w-full h-32 bg-sidebar border-b border-sidebar-border flex items-center px-8 justify-between" style={{ minWidth: 0 }}>
-          <div />
-          <div className="flex flex-col gap-2 items-end">
-            <div className="flex items-center gap-2">
+    <div className="flex h-screen bg-background overflow-hidden">
+      {/* Desktop Sidebar */}
+      <div className="hidden lg:block">
+        <Sidebar />
+      </div>
+
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+        {/* Header */}
+        <header className="w-full h-20 lg:h-32 bg-sidebar border-b border-sidebar-border flex items-center px-4 lg:px-8 justify-between flex-shrink-0">
+          <div className="flex items-center gap-4">
+            {/* Mobile Menu Toggle */}
+            <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="lg:hidden text-sidebar-foreground">
+                  <Menu className="h-6 w-6" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="p-0 border-r-sidebar-border bg-sidebar w-64">
+                <SidebarContent onClose={() => setIsMobileMenuOpen(false)} />
+              </SheetContent>
+            </Sheet>
+            
+            {/* Brand/Mobile Title */}
+            <div className="lg:hidden">
+              <h1 className="text-lg font-bold titulo-gradient leading-tight" style={{ fontFamily: 'Lobster, cursive' }}>
+                Artist Agendor
+              </h1>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 lg:gap-4 ml-auto">
+            {/* Action Buttons - Desktop and Mobile (some hidden on mobile) */}
+            <div className="hidden sm:flex items-center gap-2">
               <Dialog>
                 <DialogTrigger asChild>
-                  <Button size="lg" className="rounded-full bg-yellow-600 text-black font-semibold px-6">
-                    Agendar Sessão
+                  <Button size="lg" className="rounded-full bg-yellow-600 text-black font-semibold px-4 lg:px-6">
+                    Agendar
                   </Button>
                 </DialogTrigger>
                 <DialogContent>
@@ -92,12 +126,15 @@ const AppContent = () => {
                       <Label htmlFor="email">Email</Label>
                       <Input id="email" type="email" placeholder="seu@email.com" required />
                     </div>
-                    <div>
-                      <Input id="data" type="date" required />
-                    </div>
-                    <div>
-                      <Label htmlFor="hora">Hora</Label>
-                      <Input id="hora" type="time" required />
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <Label htmlFor="data">Data</Label>
+                        <Input id="data" type="date" required />
+                      </div>
+                      <div>
+                        <Label htmlFor="hora">Hora</Label>
+                        <Input id="hora" type="time" required />
+                      </div>
                     </div>
                     <DialogFooter>
                       <Button type="submit" className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
@@ -107,18 +144,42 @@ const AppContent = () => {
                   </form>
                 </DialogContent>
               </Dialog>
-              <div className="flex items-center bg-black/60 rounded-lg px-3 py-1 ml-2">
-                <div className="flex flex-col mr-2 text-right">
-                  <span className="font-bold text-white leading-tight">Marina Costa</span>
-                  <span className="text-xs text-yellow-200 leading-tight">Tatuadora Sênior</span>
-                </div>
-                <Avatar className="h-10 w-10 border-2 border-yellow-600">
-                  <AvatarImage src="/placeholder.svg" alt="Marina Costa" />
-                  <AvatarFallback>MC</AvatarFallback>
-                </Avatar>
-              </div>
             </div>
-            <div className="flex items-center gap-2 mt-1">
+
+            {/* User Profile */}
+            <div className="flex items-center bg-black/60 rounded-lg px-2 lg:px-3 py-1">
+              <div className="hidden md:flex flex-col mr-2 text-right">
+                <span className="font-bold text-white text-xs lg:text-sm leading-tight">Marina Costa</span>
+                <span className="text-[10px] lg:text-xs text-yellow-200 leading-tight">Tatuadora Sênior</span>
+              </div>
+              <Avatar className="h-8 w-8 lg:h-10 lg:w-10 border-2 border-yellow-600">
+                <AvatarImage src="/placeholder.svg" alt="Marina Costa" />
+                <AvatarFallback>MC</AvatarFallback>
+              </Avatar>
+            </div>
+
+            {/* Quick Settings - Mobile Dropdown or hidden */}
+            <div className="lg:hidden">
+              <Dialog>
+                <DialogTrigger asChild>
+                  <Button size="icon" variant="ghost" className="text-sidebar-foreground">
+                    <Calendar className="h-5 w-5" />
+                  </Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>Ações Rápidas</DialogTitle>
+                  </DialogHeader>
+                  <div className="grid grid-cols-1 gap-4 py-4">
+                    <Button className="bg-yellow-600 text-black">Novo Agendamento</Button>
+                    <Button variant="outline">Configurações</Button>
+                  </div>
+                </DialogContent>
+              </Dialog>
+            </div>
+
+            {/* Desktop Settings */}
+            <div className="hidden lg:flex items-center gap-2">
               <Dialog>
                 <DialogTrigger asChild>
                   <Button size="lg" className="rounded-full bg-yellow-600 text-black font-semibold px-6">
@@ -128,9 +189,6 @@ const AppContent = () => {
                 <DialogContent>
                   <DialogHeader>
                     <DialogTitle>Recursos Extras</DialogTitle>
-                    <DialogDescription>
-                      Aqui pode colocar opções ou links para recursos extra.
-                    </DialogDescription>
                   </DialogHeader>
                   <div className="py-4">(Conteúdo de exemplo)</div>
                 </DialogContent>
@@ -144,17 +202,15 @@ const AppContent = () => {
                 <DialogContent>
                   <DialogHeader>
                     <DialogTitle>Configurações</DialogTitle>
-                    <DialogDescription>
-                      Aqui pode colocar opções de configuração da conta ou do sistema.
-                    </DialogDescription>
                   </DialogHeader>
                   <div className="py-4">(Conteúdo de exemplo)</div>
                 </DialogContent>
               </Dialog>
             </div>
           </div>
-        </div>
-        <main className="flex-1 overflow-auto">
+        </header>
+
+        <main className="flex-1 overflow-auto bg-background/50 backdrop-blur-sm">
           <Routes>
             <Route path="/" element={<Navigate to="/login" replace />} />
             <Route path="/dashboard" element={<Dashboard />} />

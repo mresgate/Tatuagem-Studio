@@ -70,32 +70,32 @@ export default function TattooersPanel() {
   };
 
   return (
-    <div className="flex flex-1 flex-col space-y-6 p-6">
+    <div className="flex flex-1 flex-col space-y-4 p-4 lg:p-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-foreground" style={{ fontFamily: 'Lobster, cursive' }}>
-            Painel de Controle - Tatuadoras
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-xl lg:text-2xl font-bold text-foreground" style={{ fontFamily: 'Lobster, cursive' }}>
+            Painel de Tatuadoras
           </h1>
-          <p className="text-muted-foreground">
-            Gerencie todos os tatuadores e suas atividades
+          <p className="text-sm text-muted-foreground">
+            Gerencie tatuadores e atividades
           </p>
         </div>
-        <div className="flex items-center space-x-3">
+        <div className="flex items-center gap-2 shrink-0">
           <Button variant="outline" size="sm">
             <Filter className="h-4 w-4 mr-2" />
             Filtros
           </Button>
           <Button size="sm" onClick={handleAdd} disabled={!canAddTattooArtist()}>
             <Plus className="h-4 w-4 mr-2" />
-            Nova Tatuadora
+            Nova
           </Button>
         </div>
       </div>
 
       {/* Search and Stats */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        <div className="lg:col-span-1">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-6">
+        <div className="col-span-2 lg:col-span-1">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
@@ -107,19 +107,19 @@ export default function TattooersPanel() {
         <Card className="bg-card border-border">
           <CardContent className="p-4">
             <div className="text-2xl font-bold text-primary">8</div>
-            <p className="text-sm text-muted-foreground">Tatuadores Ativos</p>
+            <p className="text-xs text-muted-foreground">Ativos</p>
           </CardContent>
         </Card>
         <Card className="bg-card border-border">
           <CardContent className="p-4">
             <div className="text-2xl font-bold text-primary">23</div>
-            <p className="text-sm text-muted-foreground">Sessões Hoje</p>
+            <p className="text-xs text-muted-foreground">Sessões Hoje</p>
           </CardContent>
         </Card>
         <Card className="bg-card border-border">
           <CardContent className="p-4">
-            <div className="text-2xl font-bold text-primary">€ 5.420</div>
-            <p className="text-sm text-muted-foreground">Faturamento Hoje</p>
+            <div className="text-xl lg:text-2xl font-bold text-primary">€ 5.420</div>
+            <p className="text-xs text-muted-foreground">Faturamento</p>
           </CardContent>
         </Card>
       </div>

@@ -59,7 +59,7 @@ export default function Login() {
           <div className="text-center space-y-2">
             <div className="text-center mb-6 flex flex-col items-center">
               <span
-                className="block text-5xl font-bold leading-tight whitespace-nowrap"
+                className="block text-4xl lg:text-5xl font-bold leading-tight"
                 style={{
                   fontFamily: 'Lobster, cursive',
                   background: 'linear-gradient(90deg, #a86c3d 0%, #c79256 40%, #c0532d 70%, #1e3a48 100%)',
@@ -73,7 +73,7 @@ export default function Login() {
                 TATTOO ARTIST
               </span>
               <span
-                className="block text-6xl font-bold leading-tight mt-0"
+                className="block text-5xl lg:text-6xl font-bold leading-tight mt-0"
                 style={{
                   fontFamily: 'Lobster, cursive',
                   background: 'linear-gradient(90deg, #a86c3d 0%, #c79256 40%, #c0532d 70%, #1e3a48 100%)',
