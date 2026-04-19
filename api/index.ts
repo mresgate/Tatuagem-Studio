@@ -1,4 +1,4 @@
-import { createServer } from "../server/index";
+import { createServer } from "../backend/src/index";
 
 const app = createServer();
 

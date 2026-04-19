@@ -10,3 +10,15 @@
 export interface DemoResponse {
   message: string;
 }
+
+export interface HealthResponse {
+  status: "ok";
+  environment: "development" | "test" | "production";
+  timestamp: string;
+  requestId?: string;
+  services: {
+    api: true;
+    supabasePublicConfigured: boolean;
+    supabaseServiceConfigured: boolean;
+  };
+}
