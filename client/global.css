@@ -104,6 +104,6 @@
   -webkit-text-fill-color: transparent;
   background-clip: text;
   text-fill-color: transparent;
-  text-shadow: 2px 2px 8px #3a2a1a, 0 0 2px #b08d57;
+  text-shadow: 2px 2px 1px rgba(0, 0, 0, 0.4);
   font-family: 'Lobster', cursive;
 }

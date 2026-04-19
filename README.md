@@ -1,6 +1,6 @@
-# 🖤 Tatuagem Studio Lisbon – Plataforma Completa para Estúdios de Tatuagem Modernos
+# 🖤 Tattoo Artist Agendor – Plataforma Completa para Estúdios de Tatuagem Modernos
 
-**Tatuagem Studio Lisbon** é um sistema completo e inovador criado para revolucionar a rotina de estúdios de tatuagem. Combinando um **painel de gestão interna poderoso** para tatuadoras e uma **interface impressionante para os clientes**, a plataforma une arte, tecnologia e praticidade.
+**Tattoo Artist Agendor** é um sistema completo e inovador criado para revolucionar a rotina de estúdios de tatuagem. Combinando um **painel de gestão interna poderoso** para tatuadoras e uma **interface impressionante para os clientes**, a plataforma une arte, tecnologia e praticidade.
 
 ---
 
@@ -88,7 +88,7 @@ Desenvolver uma aplicação moderna, elegante e funcional com dois focos princip
 
 ### 1. Clone o repositório
 ```bash
-git clone https://github.com/seu-usuario/Tatuagem Studio Lisbon.git
+git clone https://github.com/seu-usuario/Tattoo Artist Agendor.git
 cd inksisters
 2. Instale as dependências
 bash
@@ -131,7 +131,7 @@ Abra um Pull Request
 📬 Contato
 Tem ideias, sugestões ou dúvidas?
 
-📧 Tatuagem Studio Lisbon@studio.com
-📷 @Tatuagem Studio Lisbon
+📧 Tattoo Artist Agendor@studio.com
+📷 @Tattoo Artist Agendor
 
 Feito com 💖 por artistas da pele, para artistas da vida.

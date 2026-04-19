@@ -12,7 +12,7 @@ const CookiePolicy = () => {
     },
     {
       title: "Como utilizamos os Cookies?",
-      content: "No Tatuagem Studio Lisbon, utilizamos cookies para garantir que o site funciona corretamente, para analisar o tráfego e para personalizar o conteúdo apresentado. Nunca vendemos os seus dados a terceiros.",
+      content: "No Tattoo Artist Agendor, utilizamos cookies para garantir que o site funciona corretamente, para analisar o tráfego e para personalizar o conteúdo apresentado. Nunca vendemos os seus dados a terceiros.",
       icon: <Settings className="h-6 w-6 text-yellow-500" />
     },
     {

@@ -653,7 +653,7 @@ export default function AppointmentForm() {
                 <MapPin className="h-5 w-5 text-primary mt-0.5" />
                 <div>
                   <p className="text-sm font-medium text-foreground">
-                    Lisbon Tattoo Artist
+                    Tattoo Artist Agendor
                   </p>
                   <p className="text-xs text-muted-foreground">
                     Rua das Artes, 123

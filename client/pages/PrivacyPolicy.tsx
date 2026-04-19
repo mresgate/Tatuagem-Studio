@@ -7,7 +7,7 @@ const PrivacyPolicy = () => {
   const sections = [
     {
       title: "Compromisso de Privacidade",
-      content: "No Tatuagem Studio Lisbon, levamos a sua privacidade muito a sério. Esta política descreve como recolhemos, utilizamos e protegemos as suas informações pessoais.",
+      content: "No Tattoo Artist Agendor, levamos a sua privacidade muito a sério. Esta política descreve como recolhemos, utilizamos e protegemos as suas informações pessoais.",
       icon: <ShieldCheck className="h-6 w-6 text-yellow-500" />
     },
     {

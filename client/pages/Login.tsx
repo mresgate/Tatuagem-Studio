@@ -53,35 +53,38 @@ export default function Login() {
       </div>
 
       {/* Right side - Login Form */}
-      <div className="w-full lg:w-1/2 h-full flex items-center justify-center p-8">
-        <div className="w-full max-w-md space-y-6">
+      <div className="w-full lg:w-1/2 h-full flex flex-col items-center justify-center p-8 overflow-y-auto">
+        <div className="w-full max-w-md space-y-6 my-auto">
           {/* Header */}
           <div className="text-center space-y-2">
-            <div className="text-center mb-10">
+            <div className="text-center mb-6 flex flex-col items-center">
               <span
-                className="block text-7xl font-bold leading-none"
+                className="block text-5xl font-bold leading-tight whitespace-nowrap"
                 style={{
                   fontFamily: 'Lobster, cursive',
                   background: 'linear-gradient(90deg, #a86c3d 0%, #c79256 40%, #c0532d 70%, #1e3a48 100%)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
-                  textShadow: '2px 2px 8px #3a3a3a',
-                }}
-              >
-                LISBON
-              </span>
-              <span
-                className="block text-5xl font-bold leading-none mt-2"
-                style={{
-                  fontFamily: 'Lobster, cursive',
-                  background: 'linear-gradient(90deg, #a86c3d 0%, #c79256 40%, #c0532d 70%, #1e3a48 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  textShadow: '2px 2px 8px #3a3a3a',
-                  whiteSpace: 'nowrap',
+                  backgroundClip: 'text',
+                  textShadow: '2px 2px 2px rgba(0,0,0,0.5)',
+                  textAlign: 'center',
                 }}
               >
                 TATTOO ARTIST
+              </span>
+              <span
+                className="block text-6xl font-bold leading-tight mt-0"
+                style={{
+                  fontFamily: 'Lobster, cursive',
+                  background: 'linear-gradient(90deg, #a86c3d 0%, #c79256 40%, #c0532d 70%, #1e3a48 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                  textShadow: '2px 2px 2px rgba(0,0,0,0.5)',
+                  textAlign: 'center',
+                }}
+              >
+                AGENDOR
               </span>
             </div>
             <h2 className="text-2xl font-semibold text-foreground">
@@ -219,7 +222,7 @@ export default function Login() {
         </div>
 
         {/* Credit Link */}
-        <div className="absolute bottom-6 w-full text-center lg:w-1/2 lg:right-0">
+        <div className="w-full text-center mt-8 pb-4">
           <a 
             href="https://precodexsolutions.pt" 
             target="_blank" 

@@ -7,7 +7,7 @@ const TermsOfUse = () => {
   const terms = [
     {
       title: "1. Aceitação dos Termos",
-      content: "Ao aceder ao site do Tatuagem Studio Lisbon, concorda em cumprir estes termos de serviço, todas as leis e regulamentos aplicáveis. Se não concordar com algum destes termos, está proibido de usar ou aceder a este site.",
+      content: "Ao aceder ao site do Tattoo Artist Agendor, concorda em cumprir estes termos de serviço, todas as leis e regulamentos aplicáveis. Se não concordar com algum destes termos, está proibido de usar ou aceder a este site.",
       icon: <Scale className="h-6 w-6 text-yellow-500" />
     },
     {
@@ -22,7 +22,7 @@ const TermsOfUse = () => {
     },
     {
       title: "4. Propriedade Intelectual",
-      content: "Todos os desenhos, fotos de tatuagens e conteúdos editoriais presentes neste site pertencem ao Tatuagem Studio Lisbon e aos seus respetivos artistas. A reprodução sem autorização é estritamente proibida.",
+      content: "Todos os desenhos, fotos de tatuagens e conteúdos editoriais presentes neste site pertencem ao Tattoo Artist Agendor e aos seus respetivos artistas. A reprodução sem autorização é estritamente proibida.",
       icon: <AlertCircle className="h-6 w-6 text-yellow-500" />
     }
   ];
@@ -69,7 +69,7 @@ const TermsOfUse = () => {
         </div>
 
         <footer className="pt-12 text-center text-sm text-muted-foreground">
-          <p>Tatuagem Studio Lisbon © 2026 - Todos os direitos reservados.</p>
+          <p>Tattoo Artist Agendor © 2026 - Todos os direitos reservados.</p>
         </footer>
       </div>
     </div>

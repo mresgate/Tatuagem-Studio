@@ -40,8 +40,9 @@ export function Sidebar() {
     <div className="flex h-screen w-64 flex-col bg-sidebar">
       {/* Logo */}
       <div className="flex min-h-36 items-center justify-center px-0 py-6">
-        <h1 className="text-4xl font-bold titulo-gradient text-center" style={{ fontFamily: 'Lobster, cursive', letterSpacing: '-0.5px' }}>
-          Lisbon Tattoo Artist
+        <h1 className="text-3xl font-bold titulo-gradient text-center" style={{ fontFamily: 'Lobster, cursive', letterSpacing: '-0.5px' }}>
+          Tattoo Artist
+          <span className="block text-4xl">Agendor</span>
         </h1>
       </div>
 
