@@ -36,7 +36,8 @@ const CookieBanner = () => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ type: "spring", stiffness: 260, damping: 30 }}
-          className="fixed bottom-6 left-6 right-6 md:left-auto md:max-w-md z-[100]"
+          className="fixed z-[100] left-4 right-4 md:left-auto md:max-w-md"
+          style={{ bottom: 'calc(1.5rem + env(safe-area-inset-bottom, 0px))' }}
         >
           <div className="bg-secondary/40 backdrop-blur-xl border border-yellow-900/30 rounded-2xl p-6 shadow-2xl relative overflow-hidden group">
             {/* Subtle background glow */}

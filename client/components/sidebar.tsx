@@ -60,7 +60,7 @@ export function SidebarContent({ onClose }: SidebarContentProps) {
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 flex flex-col px-3 py-8 overflow-y-auto">
+      <nav className="flex-1 flex flex-col px-3 py-8 overflow-y-auto" style={{ WebkitOverflowScrolling: 'touch' }}>
         <div className="flex flex-col flex-1 justify-between gap-2 mt-4 mb-4">
           {navigation.map((item) => {
             const isActive = location.pathname === item.href || (item.href === "/dashboard" && location.pathname === "/");
@@ -118,7 +118,7 @@ export function SidebarContent({ onClose }: SidebarContentProps) {
 
 export function Sidebar() {
   return (
-    <div className="hidden lg:flex h-screen w-64 flex-col bg-sidebar border-r border-sidebar-border shadow-2xl">
+    <div className="hidden lg:flex w-64 flex-col bg-sidebar border-r border-sidebar-border shadow-2xl" style={{ height: '100vh', height: '100dvh' as any }}>
       <SidebarContent />
     </div>
   );

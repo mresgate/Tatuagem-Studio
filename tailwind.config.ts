@@ -100,6 +100,24 @@ export default {
         "8xl": "8rem",     // ~128px
         "9xl": "10rem",    // ~160px
       },
+      height: {
+        "screen-dvh": "100dvh",
+        "screen-svh": "100svh",
+      },
+      minHeight: {
+        "screen-dvh": "100dvh",
+        "screen-svh": "100svh",
+      },
+      maxHeight: {
+        "screen-dvh": "100dvh",
+        "screen-svh": "100svh",
+      },
+      padding: {
+        "safe-top": "env(safe-area-inset-top)",
+        "safe-bottom": "env(safe-area-inset-bottom)",
+        "safe-left": "env(safe-area-inset-left)",
+        "safe-right": "env(safe-area-inset-right)",
+      },
     },
   },
   plugins: [require("tailwindcss-animate")],

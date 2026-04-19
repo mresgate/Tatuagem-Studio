@@ -71,15 +71,15 @@ const AppContent = () => {
   }
 
   return (
-    <div className="flex h-screen bg-background overflow-hidden">
+    <div className="flex bg-background" style={{ height: '100vh', height: '100dvh' as any }}>
       {/* Desktop Sidebar */}
       <div className="hidden lg:block">
         <Sidebar />
       </div>
 
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden" style={{ minWidth: 0 }}>
         {/* Header */}
-        <header className="w-full h-20 lg:h-32 bg-sidebar border-b border-sidebar-border flex items-center px-4 lg:px-8 justify-between flex-shrink-0">
+        <header className="w-full h-20 lg:h-32 bg-sidebar border-b border-sidebar-border flex items-center px-4 lg:px-8 justify-between flex-shrink-0" style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
           <div className="flex items-center gap-4">
             {/* Mobile Menu Toggle */}
             <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
@@ -210,7 +210,7 @@ const AppContent = () => {
           </div>
         </header>
 
-        <main className="flex-1 overflow-auto bg-background/50 backdrop-blur-sm">
+        <main className="flex-1 overflow-y-auto overflow-x-hidden bg-background/50 backdrop-blur-sm" style={{ WebkitOverflowScrolling: 'touch' }}>
           <Routes>
             <Route path="/" element={<Navigate to="/login" replace />} />
             <Route path="/dashboard" element={<Dashboard />} />

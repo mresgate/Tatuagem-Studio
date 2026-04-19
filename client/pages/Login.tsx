@@ -42,9 +42,9 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center">
+    <div className="bg-background flex items-center justify-center" style={{ minHeight: '100vh', minHeight: '100dvh' as any }}>
       {/* Left side - Image */}
-      <div className="hidden lg:flex lg:w-1/2 relative" style={{ minHeight: '100vh' }}>
+      <div className="hidden lg:flex lg:w-1/2 relative" style={{ minHeight: '100vh', minHeight: '100dvh' as any }}>
         <img
           src="/imagem%20login.png"
           alt="Arte de tatuagem"
@@ -96,7 +96,11 @@ export default function Login() {
           </div>
 
           {/* Login Form */}
-          <div className="space-y-4">
+          <form
+            className="space-y-4"
+            onSubmit={(e) => { e.preventDefault(); handleLogin(); }}
+            noValidate
+          >
             <div className="space-y-2">
               <Label htmlFor="email" className="text-foreground">
                 Email
@@ -104,6 +108,8 @@ export default function Login() {
               <Input
                 id="email"
                 type="email"
+                inputMode="email"
+                autoComplete="username email"
                 placeholder="seu@email.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -118,6 +124,7 @@ export default function Login() {
               <Input
                 id="password"
                 type="password"
+                autoComplete="current-password"
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -147,13 +154,12 @@ export default function Login() {
             </div>
 
             <Button
-              onClick={handleLogin}
+              type="submit"
               className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
-              type="button"
             >
               Entrar
             </Button>
-          </div>
+          </form>
 
           {/* Divider */}
           <div className="relative">
